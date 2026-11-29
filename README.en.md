@@ -23,35 +23,56 @@ Latest: [v0.1.0-alpha.1 historical notes](./workspace/content/releases/v0.1.0-al
 
 | Option | Entry point | Current scope |
 | --- | --- | --- |
-| Docker Compose | [Quick start](#quick-start) below and the [service index](./services/README.md) | Follow each service guide directly |
+| One-click toolbox (Go + Web) | [Quick start](#quick-start) below & [Quickstart Guide](./workspace/content/services/00-快速上手与一键启动.md) | Single-binary CLI + embedded Web console, `.env` generation, and native probes |
+| Docker Compose | [Manual Compose](#manual-compose) below & [service index](./services/README.md) | Follow each service guide directly |
 | Knowledge base | [workspace/README.md](./workspace/README.md) | Serves `workspace/content/` via Next.js + Fumadocs |
-| One-click toolbox (redesign) | [Product requirements](./workspace/content/requirement/01-工作箱产品总览与核心诉求.md) | Re-architected as Go single-binary CLI + embedded Web console (design phase) |
 
 > The earlier Tauri 2 desktop prototype has been removed in favor of the Go single-binary CLI + Web console architecture. See the [FAQ and project facts](./workspace/content/faq.md#english-faq), [desktop and dependency preset evidence](./workspace/content/research/08-桌面全局消息与预设启动验证.md), and [remaining preset evidence](./workspace/content/research/09-其余预设真实启动验证.md) for historical baseline findings.
 
-## Planned toolbox capabilities
+## Toolbox capabilities
 
-- **Single-binary CLI + embedded Web console:** launch with one command without desktop code-signing/notarization overhead.
-- **Preflight & dependency orchestration:** check Docker and ports, order dependencies, auto-generate `.env` credentials, and idempotently initialize databases.
-- **Lightweight native probes & connection snippets:** verify real readiness via Go TCP/HTTP/SQL/Redis probes, stream logs, and copy ready-to-use connection snippets.
-- **Non-destructive isolation:** keep runtime data outside the repository and preserve existing `.env` files and data volumes.
+- **Single-binary CLI + embedded Web console:** launch with one command (`127.0.0.1:1231`) without desktop code-signing/notarization overhead.
+- **Preflight & dependency orchestration:** check Docker, Compose v2, and ports, order dependencies, auto-generate `.env` credentials, and preserve existing `.env` files.
+- **Lightweight native probes & connection snippets:** verify real readiness via Go TCP/HTTP/Redis probes, stream logs, and copy ready-to-use endpoints.
+- **Non-destructive isolation:** keep runtime data in `~/.code-ark/services/` outside the repository and never overwrite existing `.env` files.
 
-See the [knowledge base index](./workspace/content/index.mdx) for requirements, architecture, and research documents.
+See the [Quickstart & Service Guides](./workspace/content/services/00-快速上手与一键启动.md) and the [knowledge base index](./workspace/content/index.mdx) for per-service configuration, credentials, and architecture documents.
 
 ## Quick start
 
-Start with Redis: it does not need an `.env` file. You need **Docker Engine / Docker Desktop, Docker Compose v2 or later, and Git**.
+### Option 1: One-click toolbox (recommended)
+
+Requires **Docker Engine / Docker Desktop (Compose v2+)** and **Go 1.24+**:
 
 ```bash
 git clone https://github.com/StephenQiu30/code-ark.git
-cd code-ark/services/redis-start-local
+cd code-ark
+go build -o bin/codeark ./cmd/codeark
+
+# 1) Start the embedded Web console (http://127.0.0.1:1231)
+./bin/codeark serve
+
+# 2) Or use the CLI directly for presets or individual services
+./bin/codeark preflight
+./bin/codeark up backend-mysql
+./bin/codeark up redis
+./bin/codeark status
+./bin/codeark stop backend-mysql
+```
+
+### Manual Compose
+
+Start with Redis directly using `docker compose`:
+
+```bash
+cd services/redis-start-local
 docker compose up -d
 docker compose exec redis redis-cli ping
 ```
 
-A `PONG` response means your host application can connect to `localhost:6379`. Run `docker compose stop` when finished; AOF data is kept in the service's `data/` directory.
+A `PONG` response means your host application can connect to `127.0.0.1:6379`. Run `docker compose stop` when finished; AOF data is kept in the service's `data/` directory.
 
-> Some services need environment variables, initialization SQL, or an existing database. Read the selected service's README first. You do not need to run the whole collection.
+> Some services need `.env`, initialization SQL, or an existing database. Check each service's README or its dedicated page under [Quickstart & Service Guides](./workspace/content/services/00-快速上手与一键启动.md) first.
 
 ## Service catalog
 

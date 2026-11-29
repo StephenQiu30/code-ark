@@ -23,35 +23,58 @@
 
 | 使用方式 | 入口 | 当前范围 |
 | --- | --- | --- |
-| Docker Compose | 下方[快速开始](#快速开始)与[服务索引](./services/README.md) | 可直接按各服务文档使用 |
+| 一键工具箱（Go + Web） | 下方[快速一键启动](#快速开始)与[上手指南](./workspace/content/services/00-快速上手与一键启动.md) | 支持 `codeark serve` Web 控制台与 CLI 一键编排、`.env` 生成及原生探针 |
+| Docker Compose | 下方 [Compose 手动启动](#compose-手动启动)与[服务索引](./services/README.md) | 可直接按各服务文档使用 |
 | 知识库阅读服务 | [workspace/README.md](./workspace/README.md) | 基于 Next.js + Fumadocs 发布 `workspace/content/` 文档 |
-| 一键工具箱（重构中） | [需求总览](./workspace/content/requirement/01-工作箱产品总览与核心诉求.md) | 架构已调整为 Go 单二进制 CLI + 内置 Web 控制台，待设计与实现 |
 
 > 历史基于 Tauri 2 的桌面工作箱源码预览已归档移除，[常见问题及项目事实](./workspace/content/faq.md)、[桌面与依赖预设验证](./workspace/content/research/08-桌面全局消息与预设启动验证.md)与[其余预设验证](./workspace/content/research/09-其余预设真实启动验证.md)保留作为前期调研与基线参考。
 
-## 规划中的工具箱能力
+## 工具箱核心能力
 
-- **单命令/内置 Web 一键启动**：提供轻量单二进制 CLI 与内置 Web 控制台，无需桌面客户端签名公证，跨平台开箱即用。
-- **环境预检与依赖编排**：自动检查 Docker 与端口占用，按依赖顺序编排服务、生成 `.env` 凭据并幂等完成专属数据库初始化。
-- **原生轻量探针与连接指引**：使用 Go 原生 TCP/HTTP/SQL/Redis 探针确认后台真实就绪，提供实时日志与一键复制的连接配置片段。
-- **非破坏性与数据安全**：工作区数据与源码隔离，不覆盖已有 `.env` 或执行全局清理。
+- **单命令 / 内置 Web 一键启动**：提供 Go 单二进制 CLI 与内置 Web 控制台（`127.0.0.1:1231`），无需桌面客户端签名公证，跨平台开箱即用。
+- **环境预检与依赖编排**：自动检查 Docker、Compose v2 与端口占用，按依赖顺序编排服务、自动生成安全随机 `.env` 凭据并保留已有配置。
+- **原生轻量探针与连接指引**：使用 Go 原生 TCP / HTTP / Redis 探针确认后台真实就绪，提供实时日志与一键复制的连接地址。
+- **非破坏性与数据安全**：运行目录默认位于 `~/.code-ark/services/`，与源码隔离，不覆盖已有 `.env` 或执行全局清理。
 
-完整技术资料见[知识库索引](./workspace/content/index.mdx)。
+各服务的独立详细配置与默认密钥见知识库 [服务与一键启动](./workspace/content/services/00-快速上手与一键启动.md) 分组；完整技术资料见[知识库索引](./workspace/content/index.mdx)。
 
 ## 快速开始
 
-先运行一个不需要 `.env` 的 Redis 示例。需要 **Docker Engine / Docker Desktop、Docker Compose v2 及以上版本，以及 Git**。
+### 方式一：工具箱一键启动（推荐）
+
+需要 **Docker Engine / Docker Desktop（含 Compose v2+）** 与 **Go 1.24+**（如修改前端另需 Node.js 24 + pnpm）：
 
 ```bash
 git clone https://github.com/StephenQiu30/code-ark.git
-cd code-ark/services/redis-start-local
+cd code-ark
+go build -o bin/codeark ./cmd/codeark
+
+# 1) 启动内置 Web 控制台（浏览器访问 http://127.0.0.1:1231）
+./bin/codeark serve
+
+# 2) 或直接使用 CLI 一键启动场景 / 单个服务
+./bin/codeark preflight            # 检查 Docker 与端口占用
+./bin/codeark up backend-mysql     # 一键启动 mysql + redis + minio
+./bin/codeark up redis             # 一键启动单个服务并探测就绪
+./bin/codeark status               # 查看运行与探针状态
+./bin/codeark stop backend-mysql   # 停止服务（保留数据）
+```
+
+更多命令、7 大场景预设与 `.env` 自动生成规则详见 [快速上手与一键启动](./workspace/content/services/00-快速上手与一键启动.md)。
+
+### Compose 手动启动
+
+也可以直接进入任意服务目录运行原生 `docker compose`（以无需 `.env` 的 Redis 为例）：
+
+```bash
+cd services/redis-start-local
 docker compose up -d
 docker compose exec redis redis-cli ping
 ```
 
-看到 `PONG`，就可以让本机应用连接 `localhost:6379`。用完运行 `docker compose stop`；Redis 的 AOF 数据保存在当前目录的 `data/` 中。
+看到 `PONG`，就可以让本机应用连接 `127.0.0.1:6379`。用完运行 `docker compose stop`；Redis 的 AOF 数据保存在当前目录的 `data/` 中。
 
-> 其他服务可能需要 `.env`、初始化 SQL 或已有数据库。每个目录的 README 都说明了自己的启动条件；无需同时启动整套环境。
+> 其他服务可能需要 `.env`、初始化 SQL 或已有数据库。每个目录的 README 和知识库 [服务与一键启动](./workspace/content/services/00-快速上手与一键启动.md) 下的对应服务文档都说明了启动条件与默认凭据。
 
 ## 服务目录
 

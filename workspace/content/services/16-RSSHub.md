@@ -1,0 +1,37 @@
+# RSSHub（`rsshub`）
+
+RSSHub 信息聚合与 RSS 路由生成服务，采用内置 Chromium 的 bundled 镜像，支持动态渲染路由。
+
+## 基本信息
+
+| 项目 | 说明 |
+| --- | --- |
+| 服务 ID | `rsshub` |
+| 模板目录 | `services/rsshub-start-local/` |
+| 镜像与版本 | `diygod/rsshub:chromium-bundled-2026-09-24` |
+| 容器名称 | `rsshub` |
+| 宿主机地址 | `http://127.0.0.1:1200` |
+| 容器内地址 | `http://rsshub:1200` |
+| 探针方式 | HTTP `GET http://127.0.0.1:1200` |
+
+## 启动方式
+
+### 一键启动（推荐）
+
+```bash
+./bin/codeark up rsshub
+```
+
+### 原生 Compose 启动
+
+```bash
+cd services/rsshub-start-local
+cp .env.example .env
+docker compose up -d
+```
+
+## 环境变量
+
+| 变量名 | `.env.example` 默认值 | 说明 |
+| --- | --- | --- |
+| `RSSHUB_PORT` | `1200` | 宿主机监听端口 |

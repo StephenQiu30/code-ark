@@ -1,0 +1,24 @@
+{
+  "title": "服务与一键启动",
+  "pages": [
+    "00-快速上手与一键启动",
+    "01-PostgreSQL",
+    "02-MySQL",
+    "03-Redis",
+    "04-MinIO",
+    "05-Kafka",
+    "06-Canal",
+    "07-RabbitMQ",
+    "08-RocketMQ",
+    "09-Temporal",
+    "10-XXL-Job",
+    "11-Nacos",
+    "12-Sentinel",
+    "13-Seata",
+    "14-Elastic-Stack",
+    "15-Prometheus与Grafana",
+    "16-RSSHub",
+    "17-SearXNG",
+    "18-MediaCrawler"
+  ]
+}

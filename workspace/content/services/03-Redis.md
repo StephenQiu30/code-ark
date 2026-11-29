@@ -1,0 +1,43 @@
+# Redis（`redis`）
+
+Redis 本地缓存与消息实验服务，无需 `.env` 即可直接启动，默认开启 AOF 持久化。
+
+## 基本信息
+
+| 项目 | 说明 |
+| --- | --- |
+| 服务 ID | `redis` |
+| 模板目录 | `services/redis-start-local/` |
+| 镜像与版本 | `redis:8.10.3` |
+| 容器名称 | `redis-start-dev` |
+| 宿主机地址 | `127.0.0.1:6379` |
+| 容器内地址 | `redis:6379` |
+| 探针方式 | Go 原生 RESP `PING` → `+PONG` |
+
+## 启动方式
+
+### 一键启动（推荐）
+
+```bash
+./bin/codeark up redis
+```
+
+### 原生 Compose 启动
+
+```bash
+cd services/redis-start-local
+docker compose up -d
+```
+
+## 配置与默认密钥
+
+- 无需 `.env` 文件。
+- 默认无密码认证，监听 `127.0.0.1:6379`。
+- 数据持久化：`data/` 目录（AOF 持久化）。
+
+## 常用验证
+
+```bash
+docker exec -it redis-start-dev redis-cli ping
+# 预期输出: PONG
+```
