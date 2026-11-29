@@ -28,7 +28,8 @@ code-ark/
 ├── assets/readme/                # 项目首页静态素材
 ├── docs/                         # 需求、设计、PRD、计划与证据
 ├── services/                     # 17 套 Compose 配置、1 份宿主机指南与统一索引
-└── toolbox/                      # 桌面工作箱源码（实施中）
+├── toolbox/                      # 桌面工作箱源码（实施中）
+└── workspace/                    # 知识库阅读服务（Next.js + Fumadocs，内容位于 content/）
 ```
 
 完整服务表唯一维护在 [services/README.md](services/README.md)，根 README 只提供快速开始与索引入口。所有服务都在 `services/` 下，保留 `mysql-start-lcoal`、`rabbitmq-start-lcoal` 的历史名称。
