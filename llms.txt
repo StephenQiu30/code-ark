@@ -1,23 +1,21 @@
 # Code Ark · 代码方舟
 
-> Code Ark provides 17 independently usable Docker Compose configurations, one host-tool guide, and a Fumadocs knowledge base (`workspace/`). A redesigned Go single-binary CLI + embedded Web console one-click toolbox is currently in the architecture phase.
+> Code Ark provides 17 independently usable Docker Compose configurations, one host-tool guide, a Go single-binary CLI + embedded Web console (`cmd/`, `internal/`, `web/`), and a Fumadocs knowledge base (`workspace/`).
 
 Canonical repository: https://github.com/StephenQiu30/code-ark
 
 ## Start here
 
-- [中文项目介绍](https://github.com/StephenQiu30/code-ark/blob/main/README.md): 产品定位、获取方式与 Compose 快速开始。
-- [English overview](https://github.com/StephenQiu30/code-ark/blob/main/README.en.md): Product, availability, and quick start.
-- [FAQ and project facts / 常见问题](https://github.com/StephenQiu30/code-ark/blob/main/workspace/content/faq.md): Bilingual answers, evidence links, and dated scope.
+- [中文项目介绍](https://github.com/StephenQiu30/code-ark/blob/main/README.md): 产品定位、一键启动与 Compose 快速开始。
+- [English overview](https://github.com/StephenQiu30/code-ark/blob/main/README.en.md): Product, one-click CLI/Web, and quick start.
 - [Service catalog](https://github.com/StephenQiu30/code-ark/blob/main/services/README.md): The single complete service list, ports, prerequisites, and migration notes.
 - [Knowledge base service](https://github.com/StephenQiu30/code-ark/blob/main/workspace/README.md): Next.js + Fumadocs viewer for `workspace/content/`.
 
-## Requirements, architecture, and historical evidence
+## Requirements and architecture
 
-- [Product requirements](https://github.com/StephenQiu30/code-ark/blob/main/workspace/content/requirement/01-工作箱产品总览与核心诉求.md): Confirmed decisions including the Go single-binary CLI + embedded Web console redesign (`C10`).
-- [Knowledge base index](https://github.com/StephenQiu30/code-ark/blob/main/workspace/content/index.mdx): Requirements, design, acceptance criteria, plans, and research.
-- [Desktop and dependency presets](https://github.com/StephenQiu30/code-ark/blob/main/workspace/content/research/08-桌面全局消息与预设启动验证.md): Historical v1 baseline observations.
-- [Remaining preset acceptance](https://github.com/StephenQiu30/code-ark/blob/main/workspace/content/research/09-其余预设真实启动验证.md): Historical v1 two-round protocol checks and Elastic resource refusal.
+- [Quickstart & service guides](https://github.com/StephenQiu30/code-ark/blob/main/workspace/content/services/00-快速上手与一键启动.md): One-click CLI/Web usage and per-service configuration & credentials.
+- [Product requirements](https://github.com/StephenQiu30/code-ark/blob/main/workspace/content/requirement/01-工作箱产品总览与核心诉求.md): Confirmed decisions including the Go single-binary CLI + embedded Web console architecture (`C10`–`C12`).
+- [Architecture design](https://github.com/StephenQiu30/code-ark/blob/main/workspace/content/design/04-Go单二进制CLI与内置Web控制台架构设计.md): Go CLI + embedded Web console design and Google Go Style Guide conventions.
 
 ## Contribution and reuse
 

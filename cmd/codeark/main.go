@@ -13,6 +13,7 @@ import (
 	"text/tabwriter"
 	"time"
 
+	"github.com/StephenQiu30/code-ark"
 	"github.com/StephenQiu30/code-ark/internal/catalog"
 	"github.com/StephenQiu30/code-ark/internal/preflight"
 	"github.com/StephenQiu30/code-ark/internal/runtime"
@@ -113,21 +114,17 @@ func cmdPreflight(ctx context.Context) error {
 	return nil
 }
 
-func newManager(dataDir, servicesDir string) (*runtime.Manager, error) {
-	return runtime.NewManager(dataDir, servicesDir)
-}
-
 func cmdUp(ctx context.Context, args []string) error {
 	f := flag.NewFlagSet("up", flag.ContinueOnError)
 	dataDir := f.String("data-dir", "", "runtime workspace dir (default ~/.code-ark)")
-	servicesDir := f.String("services-dir", "", "path to services/ templates")
+	servicesDir := f.String("services-dir", "", "optional override path to services/ templates")
 	if err := f.Parse(args); err != nil {
 		return err
 	}
 	if f.NArg() == 0 {
 		return fmt.Errorf("specify at least one service or scene ID (see `codeark list`)")
 	}
-	mgr, err := newManager(*dataDir, *servicesDir)
+	mgr, err := runtime.NewManager(*dataDir, *servicesDir, codeark.ServicesFS)
 	if err != nil {
 		return err
 	}
@@ -147,7 +144,7 @@ func cmdStop(ctx context.Context, args []string) error {
 	if f.NArg() == 0 {
 		return fmt.Errorf("specify at least one service or scene ID")
 	}
-	mgr, err := newManager(*dataDir, "")
+	mgr, err := runtime.NewManager(*dataDir, "", codeark.ServicesFS)
 	if err != nil {
 		return err
 	}
@@ -163,7 +160,7 @@ func cmdDown(ctx context.Context, args []string) error {
 	if f.NArg() == 0 {
 		return fmt.Errorf("specify at least one service or scene ID")
 	}
-	mgr, err := newManager(*dataDir, "")
+	mgr, err := runtime.NewManager(*dataDir, "", codeark.ServicesFS)
 	if err != nil {
 		return err
 	}
@@ -176,7 +173,7 @@ func cmdStatus(ctx context.Context, args []string) error {
 	if err := f.Parse(args); err != nil {
 		return err
 	}
-	mgr, err := newManager(*dataDir, "")
+	mgr, err := runtime.NewManager(*dataDir, "", codeark.ServicesFS)
 	if err != nil {
 		return err
 	}
@@ -198,7 +195,7 @@ func cmdLogs(ctx context.Context, args []string) error {
 	if f.NArg() != 1 {
 		return fmt.Errorf("specify exactly one service ID")
 	}
-	mgr, err := newManager(*dataDir, "")
+	mgr, err := runtime.NewManager(*dataDir, "", codeark.ServicesFS)
 	if err != nil {
 		return err
 	}
@@ -211,11 +208,11 @@ func cmdServe(ctx context.Context, args []string) error {
 	f := flag.NewFlagSet("serve", flag.ContinueOnError)
 	addr := f.String("addr", "127.0.0.1:1231", "listen address")
 	dataDir := f.String("data-dir", "", "runtime workspace dir")
-	servicesDir := f.String("services-dir", "", "path to services/ templates")
+	servicesDir := f.String("services-dir", "", "optional override path to services/ templates")
 	if err := f.Parse(args); err != nil {
 		return err
 	}
-	mgr, err := newManager(*dataDir, *servicesDir)
+	mgr, err := runtime.NewManager(*dataDir, *servicesDir, codeark.ServicesFS)
 	if err != nil {
 		return err
 	}

@@ -3,7 +3,8 @@
 ## 适用范围与协作
 
 - 本文件适用于整个仓库，人工与自动化协作共同遵守。目录职责以 [PROJECT.md](PROJECT.md) 为准，贡献流程见 [CONTRIBUTING.md](CONTRIBUTING.md)，公开复用见 [SHARING.md](SHARING.md)。
-- 当前交付是 17 套 Compose 配置、1 份宿主机工具指南及 `workspace/` 知识库服务；新一代一键启动工具箱将采用 Go 单二进制 CLI + 内置 Web 控制台（`cmd/`、`internal/`、`web/`），按 `workspace/content/` 中的新版需求与架构设计实施，尚未开始编码。没有开发授权时，不创建 `cmd/`、`internal/`、`web/` 骨架、不安装产品依赖、不启停环境。
+- 当前交付是 17 套 Compose 配置、1 份宿主机工具指南、`workspace/` 知识库服务，以及 Go 单二进制 CLI + 内置 Web 控制台（`embed.go`、`cmd/`、`internal/`、`web/`）。
+- Go 代码严格遵循 **Google Go Style Guide**：保持清晰简洁、避免无意义包装与包名口吃（stuttering）、导出符号注释以符号名开头、`context.Context` 作为首参、错误显式包装（`%w`）与早返回、使用表驱动测试，并在提交前通过 `gofmt`、`go vet ./...` 与 `go test -race ./...`。
 - 开始任务先检查分支、远端和工作区，保留其他任务的修改。仅暂存本次相关文件，不强推或擅自重写历史。
 - 新提交与 PR 标题统一使用 `type(scope): 描述`，scope 必填；类型、范围、破坏性变更和验证要求遵循贡献指南。历史提交不为符合新规范而重写。
 - 未被要求时不提交、推送、部署或发送外部消息；用户已明确授权的动作按授权执行。创建代理工作分支时使用 `codex/` 前缀。

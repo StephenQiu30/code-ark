@@ -3,14 +3,10 @@
   "pages": [
     "index",
     "services",
-    "01-知识库维护说明",
-    "faq",
     "requirement",
     "design",
-    "prd",
-    "plan",
-    "research",
-    "releases",
+    "01-知识库维护说明",
+    "faq",
     "templates"
   ]
 }

@@ -13,6 +13,7 @@
 ## 2. 目录结构
 
 ```text
+embed.go          # 白名单内嵌 services/ 模板（排除 .env 与运行数据目录）
 cmd/codeark/
 ├── main.go       # CLI 子命令（serve/list/preflight/up/stop/down/status/logs）
 └── dist/         # web/ 构建产物（由 //go:embed all:dist 打入二进制）
@@ -24,6 +25,8 @@ internal/
 └── server/       # 本地 HTTP API 与内置 Web 控制台静态资源服务
 web/              # React + TypeScript + Vite + Tailwind CSS 控制台源码
 ```
+
+Go 代码遵循 **Google Go Style Guide**，提交前需通过 `gofmt`、`go vet ./...` 与 `go test -race ./...`。
 
 ## 3. 核心流程
 

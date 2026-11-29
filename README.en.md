@@ -19,15 +19,11 @@ Code Ark (代码方舟) is an out-of-the-box local Docker development environmen
 
 ## Get Code Ark
 
-Latest: [v0.1.0-alpha.1 historical notes](./workspace/content/releases/v0.1.0-alpha.1.md).
-
 | Option | Entry point | Current scope |
 | --- | --- | --- |
 | One-click toolbox (Go + Web) | [Quick start](#quick-start) below & [Quickstart Guide](./workspace/content/services/00-快速上手与一键启动.md) | Single-binary CLI + embedded Web console, `.env` generation, and native probes |
 | Docker Compose | [Manual Compose](#manual-compose) below & [service index](./services/README.md) | Follow each service guide directly |
 | Knowledge base | [workspace/README.md](./workspace/README.md) | Serves `workspace/content/` via Next.js + Fumadocs |
-
-> The earlier Tauri 2 desktop prototype has been removed in favor of the Go single-binary CLI + Web console architecture. See the [FAQ and project facts](./workspace/content/faq.md#english-faq), [desktop and dependency preset evidence](./workspace/content/research/08-桌面全局消息与预设启动验证.md), and [remaining preset evidence](./workspace/content/research/09-其余预设真实启动验证.md) for historical baseline findings.
 
 ## Toolbox capabilities
 

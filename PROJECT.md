@@ -26,6 +26,10 @@ code-ark/
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   └── ISSUE_TEMPLATE/           # 问题、功能建议与安全政策入口
 ├── assets/readme/                # 项目首页静态素材
+├── go.mod / embed.go             # Go 模块定义与白名单内嵌 services/ 模板
+├── cmd/codeark/                  # CLI 入口（含内置 web/dist）
+├── internal/                     # Go 核心包（catalog/preflight/probe/runtime/server）
+├── web/                          # React + Tailwind Web 控制台源码
 ├── services/                     # 17 套 Compose 配置、1 份宿主机指南与统一索引
 └── workspace/                    # 知识库阅读服务（Next.js + Fumadocs）
     └── content/                  # 唯一文档真源：需求、设计、PRD、计划、调研与模板

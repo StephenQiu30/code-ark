@@ -22,7 +22,7 @@ func TestPreparePreservesExistingEnvAndGeneratesMissing(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	mgr, err := NewManager(filepath.Join(tmp, "data"), filepath.Join(tmp, "services-src"))
+	mgr, err := NewManager(filepath.Join(tmp, "data"), filepath.Join(tmp, "services-src"), nil)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -19,15 +19,11 @@
 
 ## 获取与状态
 
-最新：[v0.1.0-alpha.1 历史发布说明](./workspace/content/releases/v0.1.0-alpha.1.md)。
-
 | 使用方式 | 入口 | 当前范围 |
 | --- | --- | --- |
 | 一键工具箱（Go + Web） | 下方[快速一键启动](#快速开始)与[上手指南](./workspace/content/services/00-快速上手与一键启动.md) | 支持 `codeark serve` Web 控制台与 CLI 一键编排、`.env` 生成及原生探针 |
 | Docker Compose | 下方 [Compose 手动启动](#compose-手动启动)与[服务索引](./services/README.md) | 可直接按各服务文档使用 |
 | 知识库阅读服务 | [workspace/README.md](./workspace/README.md) | 基于 Next.js + Fumadocs 发布 `workspace/content/` 文档 |
-
-> 历史基于 Tauri 2 的桌面工作箱源码预览已归档移除，[常见问题及项目事实](./workspace/content/faq.md)、[桌面与依赖预设验证](./workspace/content/research/08-桌面全局消息与预设启动验证.md)与[其余预设验证](./workspace/content/research/09-其余预设真实启动验证.md)保留作为前期调研与基线参考。
 
 ## 工具箱核心能力
 

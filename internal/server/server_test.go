@@ -11,7 +11,7 @@ import (
 )
 
 func TestHealthAndCatalogEndpoints(t *testing.T) {
-	mgr, err := runtime.NewManager(t.TempDir(), "")
+	mgr, err := runtime.NewManager(t.TempDir(), "", nil)
 	if err != nil {
 		t.Fatal(err)
 	}

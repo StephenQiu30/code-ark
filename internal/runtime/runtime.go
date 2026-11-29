@@ -22,6 +22,7 @@ import (
 type Manager struct {
 	DataDir     string
 	ServicesDir string
+	ServicesFS  fs.FS
 }
 
 // ServiceStatus describes the current runtime and probe state of one service.
@@ -34,8 +35,10 @@ type ServiceStatus struct {
 	Probe      probe.Result        `json:"probe"`
 }
 
-// NewManager creates a Manager using CODEARK_HOME (or ~/.code-ark) and repo services/ directory.
-func NewManager(dataDir, servicesDir string) (*Manager, error) {
+// NewManager creates a Manager using CODEARK_HOME (or ~/.code-ark).
+// When servicesDir is empty, templates are read from embeddedFS if provided,
+// or from ./services when running inside the repository.
+func NewManager(dataDir, servicesDir string, embeddedFS fs.FS) (*Manager, error) {
 	if dataDir == "" {
 		if env := os.Getenv("CODEARK_HOME"); env != "" {
 			dataDir = env
@@ -47,7 +50,7 @@ func NewManager(dataDir, servicesDir string) (*Manager, error) {
 			dataDir = filepath.Join(home, ".code-ark")
 		}
 	}
-	if servicesDir == "" {
+	if servicesDir == "" && embeddedFS == nil {
 		if wd, err := os.Getwd(); err == nil {
 			cand := filepath.Join(wd, "services")
 			if info, err := os.Stat(cand); err == nil && info.IsDir() {
@@ -55,7 +58,7 @@ func NewManager(dataDir, servicesDir string) (*Manager, error) {
 			}
 		}
 	}
-	return &Manager{DataDir: dataDir, ServicesDir: servicesDir}, nil
+	return &Manager{DataDir: dataDir, ServicesDir: servicesDir, ServicesFS: embeddedFS}, nil
 }
 
 // ServiceDir returns the runtime directory for a service inside DataDir.
@@ -70,12 +73,21 @@ func (m *Manager) Prepare(svc catalog.ServiceSpec) (string, error) {
 		return "", err
 	}
 
-	if m.ServicesDir != "" {
+	switch {
+	case m.ServicesDir != "":
 		src := filepath.Join(m.ServicesDir, svc.DirName)
 		if info, err := os.Stat(src); err == nil && info.IsDir() {
-			if err := copyTemplateDir(src, dst); err != nil {
+			if err := copyTemplateFS(os.DirFS(src), ".", dst); err != nil {
 				return "", fmt.Errorf("copy template %s: %w", svc.ID, err)
 			}
+		}
+	case m.ServicesFS != nil:
+		sub, err := fs.Sub(m.ServicesFS, filepath.ToSlash(filepath.Join("services", svc.DirName)))
+		if err != nil {
+			return "", fmt.Errorf("open embedded template %s: %w", svc.ID, err)
+		}
+		if err := copyTemplateFS(sub, ".", dst); err != nil {
+			return "", fmt.Errorf("copy embedded template %s: %w", svc.ID, err)
 		}
 	}
 
@@ -233,36 +245,35 @@ func composePS(ctx context.Context, dir string) ([]string, bool) {
 	return names, len(names) > 0
 }
 
-func copyTemplateDir(src, dst string) error {
-	return filepath.WalkDir(src, func(path string, d fs.DirEntry, err error) error {
+func copyTemplateFS(srcFS fs.FS, root, dst string) error {
+	return fs.WalkDir(srcFS, root, func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
-		rel, err := filepath.Rel(src, path)
-		if err != nil || rel == "." {
-			return err
+		if path == "." {
+			return nil
 		}
-		base := filepath.Base(rel)
+		base := filepath.Base(path)
 		// Never copy or overwrite user runtime .env or local data/log dirs.
-		if base == ".env" || base == "data" || base == "logs" {
+		if base == ".env" || base == "data" || base == "logs" || strings.HasSuffix(base, "-data") {
 			if d.IsDir() {
-				return filepath.SkipDir
+				return fs.SkipDir
 			}
 			return nil
 		}
-		target := filepath.Join(dst, rel)
+		target := filepath.Join(dst, filepath.FromSlash(path))
 		if d.IsDir() {
 			return os.MkdirAll(target, 0o755)
 		}
-		data, err := os.ReadFile(path)
+		data, err := fs.ReadFile(srcFS, path)
 		if err != nil {
 			return err
 		}
-		info, err := d.Info()
-		if err != nil {
-			return err
+		perm := fs.FileMode(0o644)
+		if strings.HasSuffix(base, ".sh") {
+			perm = 0o755
 		}
-		return os.WriteFile(target, data, info.Mode()&0o777)
+		return os.WriteFile(target, data, perm)
 	})
 }
 
