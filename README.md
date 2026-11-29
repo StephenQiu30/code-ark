@@ -13,33 +13,30 @@
 
 **把搭建环境的时间，留给写代码。**
 
-代码方舟（Code Ark）是一款面向本地开发的 **Docker 环境桌面工作箱**，使用 Tauri 2、Rust 和 React 构建。选择服务或场景后，由工作箱检查 Docker、端口和资源，处理依赖初始化，再用真实协议探针确认就绪。界面采用 shadcn Radix 与 Tailwind CSS，提供浅色、深色和跟随系统主题；使用工作箱无需注册 Code Ark 账号。
+代码方舟（Code Ark）致力于成为开箱即用的本地 Docker 开发环境一键启动工具箱。项目当前已提供 **17 套可独立使用的 Docker Compose 配置、1 份宿主机工具指南**以及基于 Next.js + Fumadocs 的 [`workspace/`](./workspace/README.md) 知识库阅读服务；新一代 **Go 单二进制 CLI + 内置 Web 控制台** 正在按新架构重新设计。
 
-仓库同时提供 **17 套可独立使用的 Docker Compose 配置和 1 份宿主机工具指南**，覆盖数据库、缓存、消息队列、工作流、搜索、对象存储和监控，适合 Java、Go、Python、Node.js 开发者做本地开发、接口联调和学习。
-
-[English](./README.en.md) · [获取与状态](#获取与状态) · [快速开始](#快速开始) · [服务目录](#服务目录) · [常见问题](./docs/faq.md) · [参与贡献](#参与贡献)
+[English](./README.en.md) · [获取与状态](#获取与状态) · [快速开始](#快速开始) · [服务目录](#服务目录) · [常见问题](./workspace/content/faq.md) · [参与贡献](#参与贡献)
 
 ## 获取与状态
 
-最新：[v0.1.0-alpha.1 发布说明](./docs/releases/v0.1.0-alpha.1.md)。
+最新：[v0.1.0-alpha.1 历史发布说明](./workspace/content/releases/v0.1.0-alpha.1.md)。
 
 | 使用方式 | 入口 | 当前范围 |
 | --- | --- | --- |
-| Docker Compose | 下方[快速开始](#快速开始)与[服务索引](./services/README.md) | 可直接按各服务文档使用，无需构建桌面应用 |
-| 桌面工作箱源码预览 | [toolbox/README.md](./toolbox/README.md) | 当前变更操作开放于 macOS Apple Silicon（arm64）；其他原生平台尚待验收 |
-| 发行与下载 | [GitHub Releases](https://github.com/StephenQiu30/code-ark/releases) | [v0.1.0-alpha.1 源码预览](https://github.com/StephenQiu30/code-ark/releases/tag/v0.1.0-alpha.1)与 ARM64 服务镜像；尚无公开桌面安装包 |
+| Docker Compose | 下方[快速开始](#快速开始)与[服务索引](./services/README.md) | 可直接按各服务文档使用 |
+| 知识库阅读服务 | [workspace/README.md](./workspace/README.md) | 基于 Next.js + Fumadocs 发布 `workspace/content/` 文档 |
+| 一键工具箱（重构中） | [需求总览](./workspace/content/requirement/01-工作箱产品总览与核心诉求.md) | 架构已调整为 Go 单二进制 CLI + 内置 Web 控制台，待设计与实现 |
 
-截至 2026-11-13，**16 个预设在 macOS arm64 上通过两轮隔离的真实启动、协议探针和保留数据的停止验证**。完整 Elastic Stack 因现场可用内存不足 6 GiB 被预检拒绝，未计入通过；AMD64 镜像归档、其他原生系统与最终安装包仍待验证。范围与证据见[常见问题及项目事实](./docs/faq.md)、[桌面与依赖预设验证](./docs/research/08-桌面全局消息与预设启动验证.md)和[其余预设验证](./docs/research/09-其余预设真实启动验证.md)。
+> 历史基于 Tauri 2 的桌面工作箱源码预览已归档移除，[常见问题及项目事实](./workspace/content/faq.md)、[桌面与依赖预设验证](./workspace/content/research/08-桌面全局消息与预设启动验证.md)与[其余预设验证](./workspace/content/research/09-其余预设真实启动验证.md)保留作为前期调研与基线参考。
 
-## 工作箱能帮你做什么
+## 规划中的工具箱能力
 
-- **按需启动本地环境**：从服务或场景选择入口，先检查 Docker 目标、端口、内存与磁盘，再编排已选服务及其依赖。
-- **处理依赖和初始化**：为受支持的数据库依赖链校验账号、专属数据库和初始化结果，减少手工拼接配置；已有配置不会因再次启动而直接覆盖。
-- **确认后台真的可用**：使用数据库、消息与 HTTP/API 探针确认就绪，界面提供状态、连接信息、任务与日志入口。
-- **保留数据与操作归属**：工作区数据在源码目录之外，默认位置为 `~/.code-ark`；通过实例身份、资源归属和操作记录保护启停与恢复，重置需要明确范围与确认。
-- **边用边学**：内置离线指南和教学示例，服务模板仍可单独使用 Compose 管理。首次打开工作箱不会自动启动服务。
+- **单命令/内置 Web 一键启动**：提供轻量单二进制 CLI 与内置 Web 控制台，无需桌面客户端签名公证，跨平台开箱即用。
+- **环境预检与依赖编排**：自动检查 Docker 与端口占用，按依赖顺序编排服务、生成 `.env` 凭据并幂等完成专属数据库初始化。
+- **原生轻量探针与连接指引**：使用 Go 原生 TCP/HTTP/SQL/Redis 探针确认后台真实就绪，提供实时日志与一键复制的连接配置片段。
+- **非破坏性与数据安全**：工作区数据与源码隔离，不覆盖已有 `.env` 或执行全局清理。
 
-源码预览的具体能力和未验收项见[工作箱说明](./toolbox/README.md)；完整技术资料见[文档中心](./docs/00-文档导航.md)。
+完整技术资料见[知识库索引](./workspace/content/index.mdx)。
 
 ## 快速开始
 

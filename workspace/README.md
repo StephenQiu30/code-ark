@@ -32,4 +32,4 @@ pnpm dev
 - [知识库索引](content/index.mdx) 和 [`content/meta.json`](content/meta.json) 维护导航，正文按 `requirement/`、`design/`、`prd/`、`plan/`、`research/`、`releases/`、`templates/` 组织在 `content/` 下。
 - `/docs` 提供网页阅读，`/api/search` 提供搜索，同一文档 URL 加 `.md` 可读 Markdown。`/llms.txt` 和 `/llms-full.txt` 分别提供索引和全文。
 
-[返回项目首页](../README.md) · [文档中心](../docs/00-文档导航.md)
+[返回项目首页](../README.md) · [文档中心](content/index.mdx)

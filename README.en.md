@@ -13,33 +13,30 @@
 
 **Spend your setup time building your application.**
 
-Code Ark (代码方舟) is a **desktop toolbox for local Docker development environments**, built with Tauri 2, Rust, and React. Select a service or scenario; the toolbox checks Docker, ports, and resources, handles dependency initialization, and confirms readiness with real protocol probes. Its shadcn Radix and Tailwind CSS interface offers light, dark, and system themes. No Code Ark account is required.
+Code Ark (代码方舟) is an out-of-the-box local Docker development environment toolbox. The repository currently provides **17 independently usable Docker Compose configurations, one host-tool guide**, and the [`workspace/`](./workspace/README.md) Next.js + Fumadocs knowledge base. A redesigned **Go single-binary CLI + embedded Web console** is currently being architected.
 
-The repository also provides **17 independently usable Docker Compose configurations and one host-tool guide** for databases, caching, messaging, workflows, search, object storage, and monitoring. They support local development, integration testing, and learning with Java, Go, Python, or Node.js.
-
-[中文](./README.md) · [Get Code Ark](#get-code-ark) · [Quick start](#quick-start) · [Service catalog](#service-catalog) · [FAQ](./docs/faq.md#english-faq) · [Contribute](#contribute)
+[中文](./README.md) · [Get Code Ark](#get-code-ark) · [Quick start](#quick-start) · [Service catalog](#service-catalog) · [FAQ](./workspace/content/faq.md#english-faq) · [Contribute](#contribute)
 
 ## Get Code Ark
 
-Latest: [v0.1.0-alpha.1 source preview notes](./docs/releases/v0.1.0-alpha.1.md).
+Latest: [v0.1.0-alpha.1 historical notes](./workspace/content/releases/v0.1.0-alpha.1.md).
 
 | Option | Entry point | Current scope |
 | --- | --- | --- |
-| Docker Compose | [Quick start](#quick-start) below and the [service index](./services/README.md) | Follow each service guide directly; no desktop build required |
-| Desktop source preview | [toolbox/README.md](./toolbox/README.md) | Operations that change services are currently enabled on macOS Apple Silicon (arm64); other native targets await acceptance |
-| Releases and downloads | [GitHub Releases](https://github.com/StephenQiu30/code-ark/releases) | [v0.1.0-alpha.1 source preview](https://github.com/StephenQiu30/code-ark/releases/tag/v0.1.0-alpha.1) and ARM64 service image artifacts; no public desktop installer yet |
+| Docker Compose | [Quick start](#quick-start) below and the [service index](./services/README.md) | Follow each service guide directly |
+| Knowledge base | [workspace/README.md](./workspace/README.md) | Serves `workspace/content/` via Next.js + Fumadocs |
+| One-click toolbox (redesign) | [Product requirements](./workspace/content/requirement/01-工作箱产品总览与核心诉求.md) | Re-architected as Go single-binary CLI + embedded Web console (design phase) |
 
-As of 2026-11-13, **16 presets have passed two isolated rounds of real startup, protocol probes, and stopping with data retained on macOS arm64**. The full Elastic Stack was refused by preflight because available memory was below 6 GiB; it is not counted as passed. AMD64 image archives, other native systems, and final installers still require validation. See the [FAQ and project facts](./docs/faq.md#english-faq), [desktop and dependency preset evidence](./docs/research/08-桌面全局消息与预设启动验证.md), and [remaining preset evidence](./docs/research/09-其余预设真实启动验证.md).
+> The earlier Tauri 2 desktop prototype has been removed in favor of the Go single-binary CLI + Web console architecture. See the [FAQ and project facts](./workspace/content/faq.md#english-faq), [desktop and dependency preset evidence](./workspace/content/research/08-桌面全局消息与预设启动验证.md), and [remaining preset evidence](./workspace/content/research/09-其余预设真实启动验证.md) for historical baseline findings.
 
-## What the toolbox does
+## Planned toolbox capabilities
 
-- **Starts environments on demand:** choose services or scenarios, check the Docker target, ports, memory, and disk, then orchestrate the selected services and their dependencies.
-- **Handles dependencies and initialization:** validate credentials, dedicated databases, and initialization results for supported dependency chains. Starting again does not simply overwrite existing configuration.
-- **Checks actual backend readiness:** database, messaging, and HTTP/API probes verify readiness; the interface provides status, connection details, tasks, and log access.
-- **Tracks data and resource ownership:** runtime data stays outside source control, in `~/.code-ark` by default. Instance identities, ownership checks, and operation records guide lifecycle actions and recovery; reset requires an explicit scope and confirmation.
-- **Supports learning:** offline guides and teaching examples accompany the toolbox. Compose templates remain usable on their own. Opening the toolbox does not automatically start services.
+- **Single-binary CLI + embedded Web console:** launch with one command without desktop code-signing/notarization overhead.
+- **Preflight & dependency orchestration:** check Docker and ports, order dependencies, auto-generate `.env` credentials, and idempotently initialize databases.
+- **Lightweight native probes & connection snippets:** verify real readiness via Go TCP/HTTP/SQL/Redis probes, stream logs, and copy ready-to-use connection snippets.
+- **Non-destructive isolation:** keep runtime data outside the repository and preserve existing `.env` files and data volumes.
 
-See the [toolbox guide](./toolbox/README.md) for implemented features and remaining acceptance work, and the [documentation center](./docs/00-文档导航.md) for technical details.
+See the [knowledge base index](./workspace/content/index.mdx) for requirements, architecture, and research documents.
 
 ## Quick start
 

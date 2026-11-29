@@ -44,7 +44,7 @@ type(scope): 描述
 | `chore` | 其他维护工作 |
 | `revert` | 回退，正文注明原提交和原因 |
 
-scope 表示主要受影响模块。根规范用 `project`，知识库用 `docs`；服务用 `mysql`、`pgsql`、`redis`、`temporal` 等稳定服务名，不必复制历史目录拼写。未来工作箱可用 `toolbox`、`catalog`、`runtime`、`frontend`、`probes`、`release`；这些范围名不表示代码已经存在。跨模块选择主要职责，必要时拆分提交。
+scope 表示主要受影响模块。根规范用 `project`，知识库内容用 `docs`，知识库站点用 `workspace`；服务用 `mysql`、`pgsql`、`redis`、`temporal` 等稳定服务名，不必复制历史目录拼写。未来工具箱可用 `cli`、`internal`、`web`、`probes`、`release`；这些范围名不表示代码已经存在。跨模块选择主要职责，必要时拆分提交。
 
 ```text
 docs(project): 明确目录职责与贡献流程
@@ -76,7 +76,7 @@ git -c commit.template=.gitmessage commit
 
 服务 README 使用 UTF-8，中文优先，包含 English Summary、简介、组件/端口、前置条件、启动、配置、持久化/清理、常用命令和返回根 README 的链接。命令可公开复现，能力描述以实际配置为准。
 
-新增或删除服务时，更新唯一服务表 `services/README.md`，同步中英文根 README 的数量与入口，并更新 `PROJECT.md`；不要在首页或结构规范复制完整清单。工作箱技术变化沿 `requirement → design → prd → plan` 追溯，详见 [知识库维护说明](docs/01-知识库维护说明.md)。计划路径和未执行任务必须标注状态。
+新增或删除服务时，更新唯一服务表 `services/README.md`，同步中英文根 README 的数量与入口，并更新 `PROJECT.md`；不要在首页或结构规范复制完整清单。工作箱技术变化沿 `requirement → design → prd → plan` 追溯，详见 [知识库维护说明](workspace/content/01-知识库维护说明.md)。计划路径和未执行任务必须标注状态。
 
 ## 提交前验证
 
