@@ -25,7 +25,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-开发服务器默认使用 `3000` 端口。运行 `pnpm lint`、`pnpm types:check`、`pnpm format:check` 和 `pnpm build` 检查工程。对运行中的服务执行 `pnpm exec playwright install chromium` 和 `pnpm test:e2e`。端到端测试默认访问 `1230` 端口，其他地址可通过 `WORKSPACE_BASE_URL` 指定。
+开发服务器默认使用 `3000` 端口。运行 `pnpm lint`、`pnpm types:check` 和 `pnpm build` 检查工程。
 
 ## 内容与阅读入口
 
