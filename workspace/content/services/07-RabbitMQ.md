@@ -9,7 +9,7 @@ RabbitMQ（带 Management Web 控制台）本地 AMQP 消息队列模板。 [服
 | 服务 ID | `rabbitmq` |
 | 模板目录 | `services/rabbitmq-start-lcoal/`（保留历史目录拼写） |
 | 镜像与版本 | `rabbitmq:4.4.0-management-alpine` |
-| 容器名称 | `rabbitmq-start-dev` |
+| Compose 服务名 | `rabbitmq` |
 | 宿主机 AMQP | `amqp://127.0.0.1:5672` |
 | 宿主机控制台 | `http://127.0.0.1:15672` |
 | 容器内地址 | `amqp://rabbitmq:5672` |

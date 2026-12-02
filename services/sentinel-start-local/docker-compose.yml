@@ -1,7 +1,7 @@
 services:
   sentinel:
+    container_name: "${COMPOSE_PROJECT_NAME}"
     image: bladex/sentinel-dashboard:1.8.10
-    container_name: sentinel-standalone
     restart: unless-stopped
     networks:
       - sentinel-network

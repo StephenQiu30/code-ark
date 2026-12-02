@@ -9,7 +9,7 @@ MySQL 8.4 关系型数据库本地模板，也是 `canal`、`seata`、`xxjob` �
 | 服务 ID | `mysql` |
 | 模板目录 | `services/mysql-start-lcoal/`（保留历史目录拼写） |
 | 镜像与版本 | `mysql:8.4.13` |
-| 容器名称 | `mysql-start-dev` |
+| Compose 服务名 | `mysql` |
 | 宿主机地址 | `127.0.0.1:3306` |
 | 容器内地址 | `mysql:3306` |
 | 探针方式 | TCP `127.0.0.1:3306` |
@@ -40,6 +40,8 @@ docker compose up -d
 
 ## 常用验证
 
+在服务目录执行。
+
 ```bash
-docker exec -it mysql-start-dev mysqladmin ping -h 127.0.0.1 -u root -p
+docker compose exec mysql mysqladmin ping -h 127.0.0.1 -u root -p
 ```

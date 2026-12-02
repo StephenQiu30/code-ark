@@ -68,6 +68,7 @@ git -c commit.template=.gitmessage commit
 - 新服务集中在 `services/<service>-start-local/`，至少包含 `docker-compose.yml` 和 `README.md`；使用环境变量时提供 `.env.example`。初始化 SQL、配置和脚本放在当前服务目录内。
 - 保留 `mysql-start-lcoal`、`rabbitmq-start-lcoal` 的历史名称。复用现有数据库/网络，明确依赖、启动顺序及当前服务专属数据库，不操作其他业务数据。
 - 使用 Compose v2，不新增顶层 `version`。新增镜像固定已验证版本，配置健康检查、资源限制、日志轮转；常驻服务 `unless-stopped`，初始化任务成功后退出。
+- 容器名使用 `<项目名>` 或 `<项目名>-<组件>`，项目名取 Compose 内置的 `COMPOSE_PROJECT_NAME`。常用命令用 `docker compose exec <服务名>` 和 `docker compose logs <服务名>`。已有项目名用于识别原网络和卷。
 - 默认宿主机入口绑定 `127.0.0.1`，检查仓库默认端口与本机占用；说明容器内部地址和宿主机地址。
 - 配置、脚本只读挂载；Shell 脚本使用 LF。不得全局 prune、删除无关卷或覆盖用户配置。
 - `.env.example` 只放公开默认值和凭据占位符；必要变量加必填校验。只在首次、确认没有 `.env` 时复制示例，已有文件保留；不提交真实凭据、数据目录、原始诊断日志或数据库导出。

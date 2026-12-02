@@ -9,7 +9,7 @@ Prometheus 指标采集与 Grafana 可视化监控看板本地组合。 [服务 
 | 服务 ID | `monitoring` |
 | 模板目录 | `services/monitoring-start-local/` |
 | 镜像与版本 | `prom/prometheus:v3.16.0` · `grafana/grafana:13.3.1` |
-| 容器名称 | `prometheus`、`grafana` |
+| Compose 服务名 | `prometheus`、`grafana` |
 | 宿主机端口 | Grafana `http://127.0.0.1:13000` · Prometheus `http://127.0.0.1:19090` |
 | 容器内地址 | `http://prometheus:9090`（网络 `monitoring-network`） |
 | 默认登录账号 | `admin` / `admin` |

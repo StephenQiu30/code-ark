@@ -9,7 +9,7 @@ Apache Seata 分布式事务服务端与控制台，使用 MySQL 存储全局事
 | 服务 ID | `seata` |
 | 模板目录 | `services/seata-start-local/` |
 | 镜像与版本 | `seataio/seata-server:1.8.0.2` |
-| 容器名称 | `seata-server` |
+| Compose 服务名 | `seata-server` |
 | 前置依赖 | `mysql`（需在 MySQL 初始化 `seata` 数据库与元数据表） |
 | 宿主机端口 | Console `http://127.0.0.1:7091` · TC Server `127.0.0.1:8091` |
 | 容器内地址 | `seata-server:8091` |

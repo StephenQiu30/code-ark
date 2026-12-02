@@ -56,7 +56,15 @@ Logstash 还发布 `5000`（TCP / UDP）和 `9600`，详见服务文档。
 
 从仓库根目录进入需要的服务，例如 `cd services/redis-start-local`，然后按服务 README 操作。新服务也放到 `services/<service>-start-local/`，保留 `mysql-start-lcoal`、`rabbitmq-start-lcoal` 的历史名称。
 
-Temporal 先启动同级 PostgreSQL；Canal 复用同级 MySQL；Seata、XXL-Job 需要 MySQL 与元数据表。目录分组不改变 Docker 项目名、显式容器/网络/卷名、服务间网络和容器内地址。不要将 `services` 当作 Compose 项目名，也不要在本目录统一启动全部服务。
+Temporal 先启动同级 PostgreSQL；Canal 复用同级 MySQL；Seata、XXL-Job 需要 MySQL 与元数据表。沿用各服务的 Docker 项目名、网络和卷。不要将 `services` 当作 Compose 项目名，也不要在本目录统一启动全部服务。
+
+## 容器命名
+
+`docker compose up` 管理的容器直接使用项目名，例如 `redis-start-local`。多容器项目为需要区分的组件加后缀，例如 `temporal-start-local-ui`。项目名沿用原配置，也可用 `-p` 或 `COMPOSE_PROJECT_NAME` 为另一套实例指定名称。同一项目中的每个服务运行一个容器。
+
+查看容器用 `docker compose ps -a`，执行命令和查看日志用服务名，例如 `docker compose exec redis redis-cli ping` 或 `docker compose logs redis`。同一网络的容器也用服务名和容器端口，例如 `redis:6379`。
+
+已有实例更新模板后，从原服务目录运行 `docker compose up -d`，由 Compose 重建受影响的容器。沿用该实例的项目名和挂载以继续使用现有数据。引用旧容器名的本机脚本改用 Compose 服务名。PostgreSQL 的 `pgsql-start-dev` 和 Temporal 的 `temporal-start-dev` 在原网络上保留为兼容 DNS 地址。
 
 ## 从旧根目录布局迁移
 

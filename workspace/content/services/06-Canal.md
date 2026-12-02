@@ -9,7 +9,7 @@
 | 服务 ID | `canal` |
 | 模板目录 | `services/canal-start-local/` |
 | 镜像与版本 | `canal/canal-server:v1.1.8` |
-| 容器名称 | `canal-start-local` |
+| Compose 服务名 | `canal-server` |
 | 前置依赖 | `mysql`（需启用 ROW 模式 binlog 并具备复制账号） |
 | 宿主机地址 | `127.0.0.1:11111` |
 | 容器内地址 | `canal-server:11111` |

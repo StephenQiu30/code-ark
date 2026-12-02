@@ -9,7 +9,7 @@ RSSHub 信息聚合与 RSS 路由生成服务，采用内置 Chromium 的 bundle
 | 服务 ID | `rsshub` |
 | 模板目录 | `services/rsshub-start-local/` |
 | 镜像与版本 | `diygod/rsshub:chromium-bundled-2026-09-24` |
-| 容器名称 | `rsshub` |
+| Compose 服务名 | `rsshub` |
 | 宿主机地址 | `http://127.0.0.1:1200` |
 | 容器内地址 | `http://rsshub:1200` |
 | 探针方式 | HTTP `GET http://127.0.0.1:1200` |

@@ -1,7 +1,7 @@
 services:
   mysql:
+    container_name: "${COMPOSE_PROJECT_NAME}"
     image: mysql:8.4.13
-    container_name: mysql-start-dev
     restart: unless-stopped
     ports:
       - "127.0.0.1:3306:3306"

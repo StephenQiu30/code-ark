@@ -1,8 +1,8 @@
 services:
   # XXL-Job Admin 调度中心
   xxl-job-admin:
+    container_name: "${COMPOSE_PROJECT_NAME}"
     image: xuxueli/xxl-job-admin:3.5.0
-    container_name: xxl-job-admin
     restart: unless-stopped
     ports:
       - "127.0.0.1:18081:8080"

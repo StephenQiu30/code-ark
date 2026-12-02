@@ -9,9 +9,9 @@ Apache RocketMQ NameServer + Broker + RocketMQ Console 本地组合模板。 [�
 | 服务 ID | `rocketmq` |
 | 模板目录 | `services/rocketmq-start-local/` |
 | 镜像与版本 | `apache/rocketmq:5.5.0` · `styletang/rocketmq-console-ng:latest` |
-| 容器名称 | `rocketmq-namesrv`、`rocketmq-broker`、`rocketmq-console` |
+| Compose 服务名 | `namesrv`、`broker`、`console` |
 | 宿主机端口 | NameServer `15876` · Broker `15909` / `15911` / `15912` · Console `http://127.0.0.1:18180` |
-| 容器内地址 | `rmqnamesrv:9876`（网络 `rocketmq-network`） |
+| 容器内地址 | `namesrv:9876`（网络 `rocketmq-start-local_rocketmq-network`） |
 | 探针方式 | HTTP `GET http://127.0.0.1:18180` |
 
 ## 启动方式

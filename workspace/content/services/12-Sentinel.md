@@ -9,7 +9,7 @@ Alibaba Sentinel 流量控制、熔断降级与系统自适应保护控制台。
 | 服务 ID | `sentinel` |
 | 模板目录 | `services/sentinel-start-local/` |
 | 镜像与版本 | `bladex/sentinel-dashboard:1.8.10` |
-| 容器名称 | `sentinel-standalone` |
+| Compose 服务名 | `sentinel` |
 | 宿主机端口 | Dashboard `http://127.0.0.1:8858` · API `8719` |
 | 容器内地址 | `http://sentinel:8858` |
 | 默认登录账号 | `sentinel` / `sentinel` |

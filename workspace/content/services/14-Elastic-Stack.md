@@ -9,7 +9,7 @@ Elasticsearch 9.3.0（含 IK 中文分词）+ Logstash + Kibana 本地全文检�
 | 服务 ID | `elastic` |
 | 模板目录 | `services/elastic-start-local/` |
 | 镜像与版本 | `ES 9.3.0` + `IK 9.3.0` · `Kibana 9.3.0` · `Logstash 9.3.0` |
-| 容器名称 | `es-local-dev`、`kibana-local-dev`、`kibana-local-settings`、`logstash-local-dev` |
+| Compose 服务名 | `elasticsearch`、`kibana_settings`、`kibana`、`logstash` |
 | 资源要求 | Docker 虚拟机内存 **≥ 6 GB** |
 | 宿主机端口 | ES `http://127.0.0.1:9200` · Kibana `http://127.0.0.1:5601` · Logstash Beats `5044`（另暴露 `5000` / `9600`） |
 | 容器内地址 | `http://elasticsearch:9200` |

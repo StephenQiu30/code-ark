@@ -9,7 +9,7 @@ Apache Kafka（KRaft 单节点模式，无需 ZooKeeper）与可视化管理界�
 | 服务 ID | `kafka` |
 | 模板目录 | `services/kafka-start-local/` |
 | 镜像与版本 | `apache/kafka:4.4.0` · `provectuslabs/kafka-ui:v0.7.2` |
-| 容器名称 | `kafka`、`kafka-ui` |
+| Compose 服务名 | `kafka`、`kafka-ui` |
 | 宿主机 Broker | `127.0.0.1:9092` |
 | 宿主机 UI | `http://127.0.0.1:19000` |
 | 容器内 Broker | `kafka:9092` |

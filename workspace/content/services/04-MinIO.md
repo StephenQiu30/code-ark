@@ -9,7 +9,7 @@ S3 兼容本地对象存储服务，提供 S3 API 与 Web 管理控制台，常�
 | 服务 ID | `minio` |
 | 模板目录 | `services/minio-start-local/` |
 | 镜像与版本 | `minio/minio:latest` |
-| 容器名称 | `minio` |
+| Compose 服务名 | `minio` |
 | 宿主机 API | `http://127.0.0.1:9000` |
 | 宿主机 Console | `http://127.0.0.1:9001` |
 | 容器内地址 | `http://minio:9000` |

@@ -2,7 +2,7 @@ name: rsshub
 
 services:
   rsshub:
-    container_name: rsshub
+    container_name: "${COMPOSE_PROJECT_NAME}"
     image: diygod/rsshub:chromium-bundled-2026-09-24
     environment:
       NODE_ENV: production

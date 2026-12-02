@@ -1,7 +1,7 @@
 services:
   minio:
+    container_name: "${COMPOSE_PROJECT_NAME}"
     image: minio/minio:latest
-    container_name: minio
     restart: unless-stopped
     ports:
       - "127.0.0.1:9000:9000"

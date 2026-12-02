@@ -9,9 +9,9 @@ PostgreSQL 18 关系型数据库本地模板，支持 SQL 初始化脚本与持�
 | 服务 ID | `pgsql` |
 | 模板目录 | `services/pgsql-start-local/` |
 | 镜像与版本 | `postgres:18.6` |
-| 容器名称 | `pgsql-start-dev` |
+| Compose 服务名 | `postgres` |
 | 宿主机地址 | `127.0.0.1:5432` |
-| 容器内地址 | `pgsql-start-dev:5432`（网络 `pgsql-start-local_default`） |
+| 容器内地址 | `postgres:5432`（网络 `pgsql-start-local_default`，兼容 `pgsql-start-dev:5432`） |
 | 探针方式 | TCP `127.0.0.1:5432` |
 
 ## 启动方式
@@ -39,6 +39,8 @@ docker compose up -d
 
 ## 常用验证
 
+在服务目录执行。
+
 ```bash
-docker exec -it pgsql-start-dev pg_isready -U user -d test_db
+docker compose exec postgres pg_isready -U user -d test_db
 ```

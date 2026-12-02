@@ -13,7 +13,7 @@
 - 本仓库是本地 Docker Compose 中间件配置集合。修改前阅读根目录 `README.md`、`CONTRIBUTING.md` 和目标服务的 README、Compose、`.env.example`。
 - 所有服务集中在 `services/`；新服务使用 `services/<service>-start-local/`，提供 `docker-compose.yml`、`README.md`，使用环境变量时提供 `.env.example`。保留 `mysql-start-lcoal`、`rabbitmq-start-lcoal` 的历史名称。
 - 优先复用已有数据库及网络，满足需求即可；不要为新服务重复启动已有中间件或引入不必要的脚本、可配置项。必要的初始化任务放在当前服务目录内。
-- 使用 Compose v2 命令 `docker compose`，在目标目录执行。新增配置不写废弃的顶层 `version`；项目与容器名称避免冲突。
+- 使用 Compose v2 命令 `docker compose`，在目标目录执行。新增配置不写废弃的顶层 `version`；模板用 Compose 内置的 `COMPOSE_PROJECT_NAME` 设置容器名，单服务或主容器直接使用项目名，其他组件只加必要后缀。运维命令和网络连接使用 Compose 服务名；已有项目名和数据卷名称沿用原值。
 - 运行数据、缓存、安装包和本机凭据不属于源码结构。新增或移动目录时同步 `PROJECT.md`；项目运行入口或结构变化先同步对应 design、PRD、plan，不能把计划路径写成已实现。
 
 ## 配置与数据
@@ -37,7 +37,7 @@
 
 ## Temporal
 
-- `services/temporal-start-local/` 复用 `services/pgsql-start-local/` 中的 `pgsql-start-dev`，通过外部网络 `pgsql-start-local_default` 连接。先启动现有 PostgreSQL，再启动 Temporal。
+- `services/temporal-start-local/` 复用 `services/pgsql-start-local/` 中的 `postgres` 服务，通过兼容别名 `pgsql-start-dev` 和外部网络 `pgsql-start-local_default` 连接。先启动现有 PostgreSQL，再启动 Temporal。
 - Temporal 创建 `temporal` 和 `temporal_visibility` 两个数据库，沿用 PostgreSQL 现有账号；数据持久化由 `services/pgsql-start-local/pgsql-data` 管理。
 - Server 和 Schema 初始化工具共用 `TEMPORAL_VERSION`。启动顺序：Schema 初始化 → Server 就绪 → Namespace 初始化 → UI。初始化保留已有 Schema 和 Namespace。
 - 默认 gRPC `127.0.0.1:7233`，UI `http://127.0.0.1:18080`，Namespace `default`，新 Namespace 保留时间 3 天。业务 Workflow/Activity Worker 由应用提供。

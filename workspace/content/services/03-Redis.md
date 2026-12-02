@@ -9,7 +9,7 @@ Redis 本地缓存与消息实验服务，无需 `.env` 即可直接启动，默
 | 服务 ID | `redis` |
 | 模板目录 | `services/redis-start-local/` |
 | 镜像与版本 | `redis:8.10.3` |
-| 容器名称 | `redis-start-dev` |
+| Compose 服务名 | `redis` |
 | 宿主机地址 | `127.0.0.1:6379` |
 | 容器内地址 | `redis:6379` |
 | 探针方式 | Go 原生 RESP `PING` → `+PONG` |
@@ -29,7 +29,9 @@ docker compose up -d
 
 ## 常用验证
 
+在服务目录执行。
+
 ```bash
-docker exec -it redis-start-dev redis-cli ping
+docker compose exec redis redis-cli ping
 # 预期输出: PONG
 ```

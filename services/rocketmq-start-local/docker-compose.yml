@@ -1,8 +1,8 @@
 services:
   # NameServer - RocketMQ 的服务注册发现中心
   namesrv:
+    container_name: "${COMPOSE_PROJECT_NAME}-namesrv"
     image: apache/rocketmq:5.5.0
-    container_name: rocketmq-namesrv
     restart: unless-stopped
     ports:
       - "127.0.0.1:15876:9876"
@@ -25,8 +25,8 @@ services:
 
   # Broker - RocketMQ 消息代理
   broker:
+    container_name: "${COMPOSE_PROJECT_NAME}-broker"
     image: apache/rocketmq:5.5.0
-    container_name: rocketmq-broker
     restart: unless-stopped
     ports:
       - "127.0.0.1:15909:10909"
@@ -58,8 +58,8 @@ services:
 
   # Console - RocketMQ 可视化管理控制台
   console:
+    container_name: "${COMPOSE_PROJECT_NAME}-console"
     image: styletang/rocketmq-console-ng:latest
-    container_name: rocketmq-console
     restart: unless-stopped
     ports:
       - "127.0.0.1:18180:8080"

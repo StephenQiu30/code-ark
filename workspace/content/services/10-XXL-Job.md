@@ -9,7 +9,7 @@ XXL-Job 分布式任务调度中心，基于 MySQL 存储任务元数据与调�
 | 服务 ID | `xxjob` |
 | 模板目录 | `services/xxjob-start-local/` |
 | 镜像与版本 | `xuxueli/xxl-job-admin:3.5.0` |
-| 容器名称 | `xxl-job-admin` |
+| Compose 服务名 | `xxl-job-admin` |
 | 前置依赖 | `mysql`（需先在 MySQL 导入 `tables_xxl_job.sql`） |
 | 宿主机地址 | `http://127.0.0.1:18081/xxl-job-admin` |
 | 容器内地址 | `http://xxl-job-admin:8080/xxl-job-admin` |

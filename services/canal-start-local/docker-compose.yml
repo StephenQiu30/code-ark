@@ -1,7 +1,7 @@
 services:
   canal-server:
+    container_name: "${COMPOSE_PROJECT_NAME}"
     image: canal/canal-server:v1.1.8
-    container_name: canal-start-local
     restart: unless-stopped
     networks:
       - mysql

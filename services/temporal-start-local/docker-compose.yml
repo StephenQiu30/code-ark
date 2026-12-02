@@ -15,8 +15,8 @@ x-database-environment: &database-environment
 
 services:
   temporal-schema-setup:
+    container_name: "${COMPOSE_PROJECT_NAME}-schema-setup"
     image: temporalio/admin-tools:${TEMPORAL_VERSION:-1.32.2}
-    container_name: temporal-schema-setup-start-dev
     environment:
       <<: *database-environment
       SQL_PASSWORD: ${PGSQL_PASSWORD:?set PGSQL_PASSWORD to the existing PostgreSQL password}
@@ -34,8 +34,11 @@ services:
     logging: *default-logging
 
   temporal:
+    container_name: "${COMPOSE_PROJECT_NAME}"
     image: temporalio/server:${TEMPORAL_VERSION:-1.32.2}
-    container_name: temporal-start-dev
+    networks:
+      default:
+        aliases: [temporal-start-dev]
     depends_on:
       temporal-schema-setup:
         condition: service_completed_successfully
@@ -69,8 +72,8 @@ services:
     logging: *default-logging
 
   temporal-namespace-setup:
+    container_name: "${COMPOSE_PROJECT_NAME}-namespace-setup"
     image: temporalio/admin-tools:${TEMPORAL_VERSION:-1.32.2}
-    container_name: temporal-namespace-setup-start-dev
     depends_on:
       temporal:
         condition: service_healthy
@@ -92,8 +95,8 @@ services:
     logging: *default-logging
 
   temporal-ui:
+    container_name: "${COMPOSE_PROJECT_NAME}-ui"
     image: temporalio/ui:${TEMPORAL_UI_VERSION:-2.58.1}
-    container_name: temporal-ui-start-dev
     depends_on:
       temporal-namespace-setup:
         condition: service_completed_successfully

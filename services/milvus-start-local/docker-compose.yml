@@ -1,5 +1,6 @@
 services:
   milvus:
+    container_name: "${COMPOSE_PROJECT_NAME}"
     image: milvusdb/milvus:v2.6.27
     command: ["milvus", "run", "standalone"]
     restart: unless-stopped

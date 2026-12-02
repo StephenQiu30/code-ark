@@ -1,7 +1,7 @@
 services:
   nacos:
+    container_name: "${COMPOSE_PROJECT_NAME}"
     image: nacos/nacos-server:v3.3.0
-    container_name: nacos-standalone
     restart: unless-stopped
     networks:
       - nacos-network

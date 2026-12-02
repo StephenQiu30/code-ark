@@ -1,7 +1,7 @@
 services:
   seata-server:
+    container_name: "${COMPOSE_PROJECT_NAME}"
     image: seataio/seata-server:1.8.0.2
-    container_name: seata-server
     restart: unless-stopped
     networks:
       - seata-network

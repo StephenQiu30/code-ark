@@ -1,5 +1,6 @@
 services:
   elasticsearch:
+    container_name: "${COMPOSE_PROJECT_NAME}"
     image: elastic-start-local-elasticsearch:${ES_LOCAL_VERSION}-${IK_VERSION}
     build:
       context: ./elasticsearch
@@ -7,7 +8,6 @@ services:
       args:
       - ES_VERSION=${ES_LOCAL_VERSION}
       - IK_VERSION=${IK_VERSION}
-    container_name: ${ES_LOCAL_CONTAINER_NAME}
     restart: unless-stopped
     mem_limit: ${ES_LOCAL_MEM_LIMIT:?Set ES_LOCAL_MEM_LIMIT in .env}
     mem_reservation: ${ES_LOCAL_MEM_RESERVATION:?Set ES_LOCAL_MEM_RESERVATION in .env}
@@ -43,11 +43,11 @@ services:
       timeout: 10s
       retries: 30
   kibana_settings:
+    container_name: "${COMPOSE_PROJECT_NAME}-kibana-settings"
     depends_on:
       elasticsearch:
         condition: service_healthy
     image: docker.elastic.co/elasticsearch/elasticsearch:${ES_LOCAL_VERSION}
-    container_name: ${KIBANA_LOCAL_SETTINGS_CONTAINER_NAME}
     mem_limit: ${KIBANA_SETTINGS_MEM_LIMIT:?Set KIBANA_SETTINGS_MEM_LIMIT in .env}
     command: "bash -c '\n  echo \"Renewing Elasticsearch trial license...\";\n  curl\
       \ -s -u \"elastic:${ES_LOCAL_PASSWORD}\" -X POST \"http://elasticsearch:9200/_license/start_trial?acknowledge=true\"\
@@ -61,11 +61,11 @@ services:
       \  exit 1;\n    fi;\n    sleep 2;\n  done;\n  echo \"Kibana setup completed\
       \ successfully\";\n'\n"
   kibana:
+    container_name: "${COMPOSE_PROJECT_NAME}-kibana"
     depends_on:
       kibana_settings:
         condition: service_completed_successfully
     image: docker.elastic.co/kibana/kibana:${ES_LOCAL_VERSION}
-    container_name: ${KIBANA_LOCAL_CONTAINER_NAME}
     restart: unless-stopped
     mem_limit: ${KIBANA_LOCAL_MEM_LIMIT:?Set KIBANA_LOCAL_MEM_LIMIT in .env}
     mem_reservation: ${KIBANA_LOCAL_MEM_RESERVATION:?Set KIBANA_LOCAL_MEM_RESERVATION in .env}
@@ -94,11 +94,11 @@ services:
       timeout: 10s
       retries: 30
   logstash:
+    container_name: "${COMPOSE_PROJECT_NAME}-logstash"
     depends_on:
       elasticsearch:
         condition: service_healthy
     image: docker.elastic.co/logstash/logstash:${LOGSTASH_LOCAL_VERSION}
-    container_name: ${LOGSTASH_LOCAL_CONTAINER_NAME}
     restart: unless-stopped
     mem_limit: ${LOGSTASH_LOCAL_MEM_LIMIT:?Set LOGSTASH_LOCAL_MEM_LIMIT in .env}
     mem_reservation: ${LOGSTASH_LOCAL_MEM_RESERVATION:?Set LOGSTASH_LOCAL_MEM_RESERVATION in .env}

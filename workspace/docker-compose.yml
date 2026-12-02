@@ -1,5 +1,6 @@
 services:
   workspace:
+    container_name: "${COMPOSE_PROJECT_NAME}"
     build:
       context: .
       args:

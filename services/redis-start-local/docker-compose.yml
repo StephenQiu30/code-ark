@@ -1,7 +1,7 @@
 services:
   redis:
+    container_name: "${COMPOSE_PROJECT_NAME}"
     image: redis:8.10.3
-    container_name: redis-start-dev
     restart: unless-stopped
     ports:
       - "127.0.0.1:6379:6379"

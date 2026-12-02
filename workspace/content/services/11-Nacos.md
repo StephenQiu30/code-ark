@@ -9,7 +9,7 @@ Alibaba Nacos v3 服务注册与配置中心（单机模式），使用固定名
 | 服务 ID | `nacos` |
 | 模板目录 | `services/nacos-start-local/` |
 | 镜像与版本 | `nacos/nacos-server:v3.3.0` |
-| 容器名称 | `nacos-standalone` |
+| Compose 服务名 | `nacos` |
 | 宿主机端口 | Console `http://127.0.0.1:8840` · Server HTTP `http://127.0.0.1:8848/nacos` · gRPC `9848–9850` |
 | 容器内地址 | `http://nacos:8848/nacos` |
 | 探针方式 | HTTP `GET http://127.0.0.1:8848/nacos/v1/console/health/readiness` |

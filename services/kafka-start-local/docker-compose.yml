@@ -1,7 +1,7 @@
 services:
   kafka:
+    container_name: "${COMPOSE_PROJECT_NAME}"
     image: apache/kafka:4.4.0
-    container_name: kafka
     restart: unless-stopped
     ports:
       - "127.0.0.1:9092:9092"
@@ -38,8 +38,8 @@ services:
           memory: 512M
 
   kafka-ui:
+    container_name: "${COMPOSE_PROJECT_NAME}-ui"
     image: provectuslabs/kafka-ui:v0.7.2
-    container_name: kafka-ui
     restart: unless-stopped
     depends_on:
       kafka:

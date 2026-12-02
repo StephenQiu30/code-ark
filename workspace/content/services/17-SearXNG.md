@@ -9,7 +9,7 @@ SearXNG 本地聚合元搜索引擎与 JSON Search API，适合 AI Agent 联网�
 | 服务 ID | `searxng` |
 | 模板目录 | `services/searxng-start-local/` |
 | 镜像与版本 | `searxng/searxng:2026.9.25-487f51922` |
-| 容器名称 | `searxng` |
+| Compose 服务名 | `searxng` |
 | 宿主机地址 | `http://127.0.0.1:8888` |
 | 容器内地址 | `http://searxng:8080` |
 | 探针方式 | HTTP `GET http://127.0.0.1:8888` |

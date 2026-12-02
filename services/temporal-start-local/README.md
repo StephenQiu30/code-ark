@@ -27,7 +27,7 @@ Temporal 提供持久化 Workflow 执行、重试和执行状态查询。本目�
 | --- | --- | --- |
 | Temporal Server | `127.0.0.1:7233` | SDK / CLI gRPC 接口 |
 | Temporal UI | `http://127.0.0.1:18080` | Workflow、Task Queue、Namespace 查询 |
-| 现有 PostgreSQL | 网络内 `pgsql-start-dev:5432` | 复用，不新增数据库容器或端口 |
+| 现有 PostgreSQL | 网络内 `pgsql-start-dev:5432` | 复用现有 PostgreSQL，通过兼容 DNS 别名连接 |
 | Schema / Namespace 初始化 | 无 | 成功后显示 `Exited (0)`，属于正常状态 |
 
 ## 前置条件
@@ -57,7 +57,7 @@ docker compose ps -a
 
 PowerShell 使用 `Copy-Item .env.example .env` 代替 `cp`；已有 `.env` 时不要覆盖。启动流程会等待数据库端口，创建/迁移 `temporal`、`temporal_visibility`，等待集群健康并创建 Namespace，然后启动 UI。
 
-打开 [Temporal UI](http://127.0.0.1:18080)。宿主机应用连接 `127.0.0.1:7233`，Namespace 默认 `default`。应用容器加入已有 `pgsql-start-local_default` 网络后使用 `temporal-start-dev:7233`。
+打开 [Temporal UI](http://127.0.0.1:18080)。宿主机应用连接 `127.0.0.1:7233`，Namespace 默认 `default`。应用容器加入已有 `pgsql-start-local_default` 网络后使用 `temporal:7233`。旧客户端可继续使用 `temporal-start-dev:7233`。
 
 ## 配置说明
 
@@ -66,7 +66,7 @@ PowerShell 使用 `Copy-Item .env.example .env` 代替 `cp`；已有 `.env` 时�
 | `TEMPORAL_VERSION` | `1.32.2` | Server 与 admin-tools 共用版本 |
 | `TEMPORAL_UI_VERSION` | `2.58.1` | UI 版本 |
 | `PGSQL_DOCKER_NETWORK` | `pgsql-start-local_default` | 现有 PostgreSQL 网络 |
-| `TEMPORAL_POSTGRES_HOST` | `pgsql-start-dev` | 现有 PostgreSQL 容器名 |
+| `TEMPORAL_POSTGRES_HOST` | `pgsql-start-dev` | PostgreSQL 在共享网络上的 DNS 名称 |
 | `PGSQL_USER` / `PGSQL_PASSWORD` | 示例 / 占位值 | 必须填写现有 PostgreSQL 凭据 |
 | `TEMPORAL_BIND_ADDRESS` | `127.0.0.1` | 宿主机监听地址 |
 | `TEMPORAL_PORT` / `TEMPORAL_UI_PORT` | `7233` / `18080` | 宿主机端口 |
