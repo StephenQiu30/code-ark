@@ -19,7 +19,7 @@ The current setup does not require a `.env` file.
 
 当前特性：
 
-- 使用官方 `redis:latest` 镜像
+- 使用官方 `redis:8.10.3` 镜像
 - 开启 AOF 持久化
 - 未配置访问密码
 

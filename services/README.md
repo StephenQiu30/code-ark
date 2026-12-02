@@ -1,8 +1,8 @@
 # 服务索引 · Service Catalog
 
-所有服务集中放在本目录：**18 套 Docker Compose 配置 + 1 份宿主机工具指南**。各服务的 Compose、README、公开样例和初始化文件都随服务放置；完整服务表只在本文件维护。
+这里汇总 18 套 Docker Compose 服务模板和 1 份宿主机工具指南。按需选用服务，在对应目录查看镜像、默认端口、依赖、连接和持久化方式。
 
-English Summary: This directory contains 18 local Docker Compose projects and one host-tool guide. Follow each service README for prerequisites, credentials, ports, and data ownership. Run commands from the selected service directory; do not start the whole collection at once. Existing Docker project, network, and volume names remain unchanged by the move.
+English Summary: Browse 18 Docker Compose service templates and one host-tool guide for AI agent infrastructure and personal self-hosting. Each service README describes its prerequisites, ports, and data storage.
 
 [项目首页](../README.md) · [English home](../README.en.md) · [结构规范](../PROJECT.md) · [贡献指南](../CONTRIBUTING.md)
 

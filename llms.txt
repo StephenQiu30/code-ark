@@ -1,21 +1,19 @@
 # Code Ark · 代码方舟
 
-> Code Ark provides 18 Docker Compose service templates and one host-tool guide. Use them to provision dependencies for agents, develop applications, or self-host services.
+> Code Ark provides 18 Docker Compose service templates and one host-tool guide for AI agent infrastructure and personal self-hosting. Use the service catalog to find a template and verify its documented endpoint before connecting your application.
 
-## Discover and run a service
+Run `docker compose` from the selected service directory. Check its README for dependencies, sample environment variables, persistent data, and a client or API test. Host processes use the published port. Containers on a shared Docker network use the service name and container port.
 
-- [Service catalog](https://github.com/StephenQiu30/code-ark/blob/main/services/README.md): Complete list with service paths, default host ports, and prerequisites.
-- [Compose integration guide](https://github.com/StephenQiu30/code-ark/blob/main/workspace/content/services/00-快速上手与一键启动.md): Startup, per-service verification, Docker networking for agents, and data persistence.
-- [中文项目介绍](https://github.com/StephenQiu30/code-ark/blob/main/README.md): 项目定位、原生 Compose 快速开始、Agent 接入及个人自建。
-- [English overview](https://github.com/StephenQiu30/code-ark/blob/main/README.en.md): Compose quick start, agent integration, and self-hosting.
-- [Knowledge base service](https://github.com/StephenQiu30/code-ark/blob/main/workspace/README.md): Optional documentation site with Markdown and full-text routes.
+## Start here
 
-## Use the service docs
+- [Service catalog](https://github.com/StephenQiu30/code-ark/blob/main/services/README.md): Service directories, default host ports, and prerequisites.
+- [Compose integration guide](https://github.com/StephenQiu30/code-ark/blob/main/workspace/content/services/00-快速上手与一键启动.md): Startup, client checks, agent networking, and data persistence.
+- [中文项目介绍](https://github.com/StephenQiu30/code-ark/blob/main/README.md): 项目定位与 Redis 快速开始。
+- [English overview](https://github.com/StephenQiu30/code-ark/blob/main/README.en.md): Project overview and Redis quick start.
+- [Knowledge base](https://github.com/StephenQiu30/code-ark/blob/main/workspace/README.md): Searchable service docs and Markdown endpoints.
 
-Read the target service's README, Compose file, and any .env.example before starting it. Run Docker Compose from that directory. Verify with the documented client or API. Host processes use published ports. Containers on the same Docker network use the documented service name and container port.
+## Optional
 
-## Contribution and reuse
-
-- [Contribution guide](https://github.com/StephenQiu30/code-ark/blob/main/CONTRIBUTING.md): Scoped changes and verification requirements.
-- [Sharing rules](https://github.com/StephenQiu30/code-ark/blob/main/SHARING.md): License and sharing boundaries.
-- [Security policy](https://github.com/StephenQiu30/code-ark/blob/main/SECURITY.md): Security reporting.
+- [Contribution guide](https://github.com/StephenQiu30/code-ark/blob/main/CONTRIBUTING.md): Add templates and verify changes.
+- [Sharing rules](https://github.com/StephenQiu30/code-ark/blob/main/SHARING.md): Licenses and reuse.
+- [Security policy](https://github.com/StephenQiu30/code-ark/blob/main/SECURITY.md): Report vulnerabilities.
