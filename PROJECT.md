@@ -1,6 +1,6 @@
 # 项目结构规范
 
-本文件定义 Code Ark 的目录职责和新增文件位置。当前仓库已交付 **17 套 Docker Compose 配置 + 1 份宿主机工具指南 + `workspace/` 知识库阅读服务**；新一代“环境配置一键启动工具箱”正在按 Go 单二进制 CLI + 内置 Web 控制台重新设计，尚未开始业务代码实施。
+本文件定义 Code Ark 的目录职责和新增文件位置。当前仓库已交付 **18 套 Docker Compose 配置 + 1 份宿主机工具指南 + `workspace/` 知识库阅读服务**；新一代“环境配置一键启动工具箱”正在按 Go 单二进制 CLI + 内置 Web 控制台重新设计，尚未开始业务代码实施。
 
 English Summary: Keep Compose templates together under `services/`, and keep all project documentation under `workspace/content/` as the single source of truth. The redesigned one-click environment toolbox will live under `cmd/`, `internal/`, and `web/` (planned, not yet implemented). Runtime secrets, data, caches, and build outputs stay outside source control.
 
@@ -30,7 +30,7 @@ code-ark/
 ├── cmd/codeark/                  # CLI 入口（含内置 web/dist）
 ├── internal/                     # Go 核心包（catalog/preflight/probe/runtime/server）
 ├── web/                          # React + Tailwind Web 控制台源码
-├── services/                     # 17 套 Compose 配置、1 份宿主机指南与统一索引
+├── services/                     # 18 套 Compose 配置、1 份宿主机指南与统一索引
 └── workspace/                    # 知识库阅读服务（Next.js + Fumadocs）
     └── content/                  # 唯一文档真源：需求、设计、PRD、计划、调研与模板
 ```

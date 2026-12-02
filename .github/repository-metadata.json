@@ -1,5 +1,5 @@
 {
-  "description": "代码方舟 Code Ark：本地 Docker 开发环境工作箱与 17 套 Compose 预设。Tauri 桌面源码预览，管理数据库、缓存、消息队列、工作流、搜索和监控。Local Docker development environments with guided startup and protocol checks.",
+  "description": "代码方舟 Code Ark：本地 Docker 开发环境工作箱与 18 套 Compose 预设。Tauri 桌面源码预览，管理数据库、缓存、消息队列、工作流、搜索和监控。Local Docker development environments with guided startup and protocol checks.",
   "homepage": "https://github.com/StephenQiu30/code-ark/releases",
   "topics": [
     "code-ark",

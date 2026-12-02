@@ -33,7 +33,7 @@ func TestHealthAndCatalogEndpoints(t *testing.T) {
 	if err := json.Unmarshal(rec.Body.Bytes(), &payload); err != nil {
 		t.Fatal(err)
 	}
-	if len(payload.Services) != 17 || len(payload.Scenes) != 7 {
+	if len(payload.Services) != 18 || len(payload.Scenes) != 7 {
 		t.Fatalf("unexpected catalog counts: %d services, %d scenes", len(payload.Services), len(payload.Scenes))
 	}
 

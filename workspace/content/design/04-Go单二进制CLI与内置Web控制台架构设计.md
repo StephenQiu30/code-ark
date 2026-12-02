@@ -18,7 +18,7 @@ cmd/codeark/
 ├── main.go       # CLI 子命令（serve/list/preflight/up/stop/down/status/logs）
 └── dist/         # web/ 构建产物（由 //go:embed all:dist 打入二进制）
 internal/
-├── catalog/      # 17 套服务元数据、7 大场景预设与依赖拓扑排序
+├── catalog/      # 服务元数据、场景预设与依赖拓扑排序
 ├── preflight/    # Docker / Compose v2 版本检测与宿主机端口占用检查
 ├── probe/        # Go 原生轻量探针（TCP / HTTP / Redis RESP PING）
 ├── runtime/      # 工作区目录初始化、非破坏性 .env 生成与 docker compose 调用

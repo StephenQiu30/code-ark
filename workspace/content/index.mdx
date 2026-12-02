@@ -1,6 +1,6 @@
 ---
 title: Code Ark 知识库
-description: Code Ark 一键环境工具箱、17 套 Compose 服务详解、需求与架构设计
+description: Code Ark 一键环境工具箱、18 套 Compose 服务详解、需求与架构设计
 ---
 
 > 2026-11-29：Code Ark 已重构为 **Go 单二进制 CLI + 内置 Web 控制台** 架构（见 [需求 01 §7](requirement/01-工作箱产品总览与核心诉求.md#7-架构重构与目录调整增量确认2026-11-29) 与 [设计 04](design/04-Go单二进制CLI与内置Web控制台架构设计.md)），旧版 Tauri 2 历史文档已清理，所有文档统一维护在 `workspace/content/`。
@@ -10,7 +10,7 @@ description: Code Ark 一键环境工具箱、17 套 Compose 服务详解、需�
 | 入口 | 目录职责 | 说明 |
 | --- | --- | --- |
 | [快速上手与一键启动](services/00-快速上手与一键启动.md) | `codeark` CLI / Web 一键启动与 7 大场景 | 编译、Web 控制台、CLI 命令、`.env` 自动生成与安全机制 |
-| [PostgreSQL](services/01-PostgreSQL.md) ～ [MediaCrawler](services/18-MediaCrawler.md) | 17 套服务 + 1 份宿主机指南独立详解 | 左侧「服务与一键启动」分组内每个服务均有独立页面 |
+| [PostgreSQL](services/01-PostgreSQL.md) ～ [Milvus](services/19-Milvus.md) 与 [MediaCrawler](services/18-MediaCrawler.md) | 18 套服务 + 1 份宿主机指南独立详解 | 左侧「服务与一键启动」分组内每个服务均有独立页面 |
 | [原始需求](requirement/00-需求导航.md) | 原始诉求与确认决策 `Cxx` | `C10`–`C12` 记录 Go CLI + 内置 Web 控制台重构口径 |
 | [技术设计](design/00-设计导航.md) | 当前生效架构设计 | Go 单二进制 CLI + 内置 Web 控制台架构与目录规范 |
 | [写作模板](templates/00-模板导航.md) | 设计 / 用户故事 / 场景模板 | 写作格式与状态规范 |

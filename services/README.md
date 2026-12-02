@@ -1,8 +1,8 @@
 # 服务索引 · Service Catalog
 
-所有服务集中放在本目录：**17 套 Docker Compose 配置 + 1 份宿主机工具指南**。各服务的 Compose、README、公开样例和初始化文件都随服务放置；完整服务表只在本文件维护。
+所有服务集中放在本目录：**18 套 Docker Compose 配置 + 1 份宿主机工具指南**。各服务的 Compose、README、公开样例和初始化文件都随服务放置；完整服务表只在本文件维护。
 
-English Summary: This directory contains 17 local Docker Compose projects and one host-tool guide. Follow each service README for prerequisites, credentials, ports, and data ownership. Run commands from the selected service directory; do not start the whole collection at once. Existing Docker project, network, and volume names remain unchanged by the move.
+English Summary: This directory contains 18 local Docker Compose projects and one host-tool guide. Follow each service README for prerequisites, credentials, ports, and data ownership. Run commands from the selected service directory; do not start the whole collection at once. Existing Docker project, network, and volume names remain unchanged by the move.
 
 [项目首页](../README.md) · [English home](../README.en.md) · [结构规范](../PROJECT.md) · [贡献指南](../CONTRIBUTING.md)
 
@@ -38,6 +38,7 @@ English Summary: This directory contains 17 local Docker Compose projects and on
 | [Sentinel](./sentinel-start-local/README.md) | `8858` / `8719` | 流控、熔断与规则实验 |
 | [Seata](./seata-start-local/README.md) | `7091` / `8091` | 分布式事务；需 MySQL 元数据表 |
 | [Elastic Stack](./elastic-start-local/README.md) | `9200` / `5601` / `5044` | 搜索、IK 分词、日志与 Kibana |
+| [Milvus Standalone](./milvus-start-local/README.md) | `19530` / `9091` | 向量检索；内置 etcd、本地存储与 WebUI |
 | [Prometheus + Grafana](./monitoring-start-local/README.md) | `19090` / `13000` | 指标采集、告警与仪表盘 |
 
 Logstash 还发布 `5000`（TCP / UDP）和 `9600`，详见服务文档。
@@ -53,7 +54,7 @@ Logstash 还发布 `5000`（TCP / UDP）和 `9600`，详见服务文档。
 
 ## 目录与使用约定
 
-从仓库根目录进入需要的服务，例如 `cd services/redis-start-local`，然后按服务 README 操作。新服务也放到 `services/<service>-start-local/`，保留 `mysql-start-lcoal`、`rabbitmq-start-lcoal` 的历史名称。MediaCrawler 仅提供宿主机指南，不是第 18 套 Compose 服务。
+从仓库根目录进入需要的服务，例如 `cd services/redis-start-local`，然后按服务 README 操作。新服务也放到 `services/<service>-start-local/`，保留 `mysql-start-lcoal`、`rabbitmq-start-lcoal` 的历史名称。
 
 Temporal 先启动同级 PostgreSQL；Canal 复用同级 MySQL；Seata、XXL-Job 需要 MySQL 与元数据表。目录分组不改变 Docker 项目名、显式容器/网络/卷名、服务间网络和容器内地址。不要将 `services` 当作 Compose 项目名，也不要在本目录统一启动全部服务。
 

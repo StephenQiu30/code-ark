@@ -6,7 +6,7 @@
 
 ## 代码方舟是什么？
 
-代码方舟（英文名 **Code Ark**，仓库名 `code-ark`）是本地 Docker 开发环境桌面工作箱，使用 Tauri 2、Rust 和 React 构建，界面使用 shadcn Radix 与 Tailwind CSS。它把服务选择、环境预检、依赖初始化、就绪探针、启停和连接信息集中在本地工作台。仓库另提供 **17 套 Docker Compose 配置和 1 份宿主机工具指南**，可独立使用。
+代码方舟（英文名 **Code Ark**，仓库名 `code-ark`）是本地 Docker 开发环境桌面工作箱，使用 Tauri 2、Rust 和 React 构建，界面使用 shadcn Radix 与 Tailwind CSS。它把服务选择、环境预检、依赖初始化、就绪探针、启停和连接信息集中在本地工作台。仓库另提供 **18 套 Docker Compose 配置和 1 份宿主机工具指南**，可独立使用。
 
 适用场景是本地开发、接口联调、集成测试和学习，覆盖数据库、缓存、消息队列、工作流、搜索、对象存储和监控。完整服务表仅在[服务索引](../services/README.md)维护。
 
@@ -50,7 +50,7 @@
 
 | 事实 | 直接来源 |
 | --- | --- |
-| 17 套 Compose 配置、1 份宿主机指南与各服务入口 | [唯一服务索引](../services/README.md) |
+| 18 套 Compose 配置、1 份宿主机指南与各服务入口 | [唯一服务索引](../services/README.md) |
 | Tauri 2、Rust、React、shadcn Radix、Tailwind CSS | [工作箱说明](../toolbox/README.md)、[前端依赖](../toolbox/package.json)、[Rust 依赖](../toolbox/src-tauri/Cargo.toml) |
 | 桌面实际检测消息、Redis 与数据库依赖组验证 | [桌面与预设启动验证](research/08-桌面全局消息与预设启动验证.md) |
 | 其余预设两轮结果、Nacos/RocketMQ 新协议观测、Elastic 资源拒绝 | [其余预设真实启动验证](research/09-其余预设真实启动验证.md) |
@@ -63,7 +63,7 @@
 
 ### What is Code Ark?
 
-Code Ark (代码方舟; repository: `code-ark`) is a desktop toolbox for local Docker development environments. It uses Tauri 2, Rust, React, shadcn Radix, and Tailwind CSS. The local workspace brings together service selection, environment checks, dependency initialization, readiness probes, lifecycle actions, and connection details. The repository also contains **17 independently usable Compose configurations and one host-tool guide** for development, integration testing, and learning. The [service index](../services/README.md) is the complete catalog.
+Code Ark (代码方舟; repository: `code-ark`) is a desktop toolbox for local Docker development environments. It uses Tauri 2, Rust, React, shadcn Radix, and Tailwind CSS. The local workspace brings together service selection, environment checks, dependency initialization, readiness probes, lifecycle actions, and connection details. The repository also contains **18 independently usable Compose configurations and one host-tool guide** for development, integration testing, and learning. The [service index](../services/README.md) is the complete catalog.
 
 ### Is a desktop installer available?
 

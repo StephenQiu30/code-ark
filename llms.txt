@@ -1,6 +1,6 @@
 # Code Ark · 代码方舟
 
-> Code Ark provides 17 independently usable Docker Compose configurations, one host-tool guide, a Go single-binary CLI + embedded Web console (`cmd/`, `internal/`, `web/`), and a Fumadocs knowledge base (`workspace/`).
+> Code Ark provides 18 independently usable Docker Compose configurations, one host-tool guide, a Go single-binary CLI + embedded Web console (`cmd/`, `internal/`, `web/`), and a Fumadocs knowledge base (`workspace/`).
 
 Canonical repository: https://github.com/StephenQiu30/code-ark
 

@@ -159,6 +159,12 @@ var services = []ServiceSpec{
 		HostEndpoint: "http://127.0.0.1:9200 (Kibana :5601)", ContainerNet: "http://elasticsearch:9200",
 	},
 	{
+		ID: "milvus", Name: "Milvus Standalone", Category: "治理、搜索与观测", DirName: "milvus-start-local",
+		Summary: "向量索引与相似性检索，内置 etcd 与 WebUI", Ports: []int{19530, 9091},
+		ProbeKind: ProbeHTTP, ProbeTarget: "http://127.0.0.1:9091/healthz",
+		HostEndpoint: "http://127.0.0.1:19530", ContainerNet: "http://milvus:19530",
+	},
+	{
 		ID: "monitoring", Name: "Prometheus + Grafana", Category: "治理、搜索与观测", DirName: "monitoring-start-local",
 		Summary: "指标采集、告警与仪表盘", Ports: []int{19090, 13000},
 		ProbeKind: ProbeHTTP, ProbeTarget: "http://127.0.0.1:13000/api/health", NeedsEnv: false,
@@ -191,7 +197,7 @@ var scenes = []SceneSpec{
 	{ID: "search-observability", Name: "全文检索与可观测性", Description: "Prometheus + Grafana 监控看板（按需可加 Elastic）", Services: []string{"monitoring"}},
 }
 
-// ListServices returns all 17 service specifications.
+// ListServices returns all service specifications.
 func ListServices() []ServiceSpec {
 	out := make([]ServiceSpec, len(services))
 	copy(out, services)

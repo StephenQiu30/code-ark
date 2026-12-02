@@ -167,7 +167,7 @@ func (m *Manager) Down(ctx context.Context, targets []string) error {
 	return nil
 }
 
-// Status returns runtime and probe status for all 17 services.
+// Status returns runtime and probe status for all services.
 func (m *Manager) Status(ctx context.Context) []ServiceStatus {
 	all := catalog.ListServices()
 	out := make([]ServiceStatus, 0, len(all))

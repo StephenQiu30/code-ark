@@ -13,7 +13,7 @@
 
 **把搭建环境的时间，留给写代码。**
 
-代码方舟（Code Ark）致力于成为开箱即用的本地 Docker 开发环境一键启动工具箱。项目当前已提供 **17 套可独立使用的 Docker Compose 配置、1 份宿主机工具指南**以及基于 Next.js + Fumadocs 的 [`workspace/`](./workspace/README.md) 知识库阅读服务；新一代 **Go 单二进制 CLI + 内置 Web 控制台** 正在按新架构重新设计。
+代码方舟（Code Ark）致力于成为开箱即用的本地 Docker 开发环境一键启动工具箱。项目当前已提供 **18 套可独立使用的 Docker Compose 配置、1 份宿主机工具指南**以及基于 Next.js + Fumadocs 的 [`workspace/`](./workspace/README.md) 知识库阅读服务；新一代 **Go 单二进制 CLI + 内置 Web 控制台** 正在按新架构重新设计。
 
 [English](./README.en.md) · [获取与状态](#获取与状态) · [快速开始](#快速开始) · [服务目录](#服务目录) · [常见问题](./workspace/content/faq.md) · [参与贡献](#参与贡献)
 
@@ -77,7 +77,7 @@ docker compose exec redis redis-cli ping
 完整服务清单、默认端口与启动前置条件统一维护在 [services/README.md](./services/README.md)。数据库、缓存、消息、工作流、搜索、存储和监控均按目录选择，不需要启动整套环境。
 
 ```text
-services/    # 17 套 Compose 配置与 1 份宿主机工具指南
+services/    # 18 套 Compose 配置与 1 份宿主机工具指南
 ```
 
 已有克隆升级目录布局前，请先阅读 [迁移说明](./services/README.md#从旧根目录布局迁移)，保留本机配置和数据。

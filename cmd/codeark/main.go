@@ -71,7 +71,7 @@ func printUsage() {
 
 用法:
   codeark [serve] [--addr 127.0.0.1:1231]   启动内置 Web 控制台与 API
-  codeark list                              列出所有 17 个服务与 7 个场景预设
+  codeark list                              列出所有服务与场景预设
   codeark preflight                         检查 Docker、Compose v2 与默认端口占用
   codeark up <service|scene>...             按依赖顺序准备 .env、启动服务并探测就绪
   codeark stop <service|scene>...           停止服务（保留容器与数据）
@@ -81,15 +81,17 @@ func printUsage() {
 }
 
 func cmdList() error {
-	fmt.Println("== 场景预设 (7) ==")
+	scenes := catalog.ListScenes()
+	services := catalog.ListServices()
+	fmt.Printf("== 场景预设 (%d) ==\n", len(scenes))
 	w := tabwriter.NewWriter(os.Stdout, 0, 4, 2, ' ', 0)
-	for _, sc := range catalog.ListScenes() {
+	for _, sc := range scenes {
 		fmt.Fprintf(w, "  %s\t%s\t%v\n", sc.ID, sc.Name, sc.Services)
 	}
 	_ = w.Flush()
 
-	fmt.Println("\n== 服务目录 (17) ==")
-	for _, s := range catalog.ListServices() {
+	fmt.Printf("\n== 服务目录 (%d) ==\n", len(services))
+	for _, s := range services {
 		fmt.Fprintf(w, "  %s\t%s\t%s\tports=%v\n", s.ID, s.Category, s.Name, s.Ports)
 	}
 	return w.Flush()

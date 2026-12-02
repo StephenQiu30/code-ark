@@ -13,7 +13,7 @@
 
 **Spend your setup time building your application.**
 
-Code Ark (代码方舟) is an out-of-the-box local Docker development environment toolbox. The repository currently provides **17 independently usable Docker Compose configurations, one host-tool guide**, and the [`workspace/`](./workspace/README.md) Next.js + Fumadocs knowledge base. A redesigned **Go single-binary CLI + embedded Web console** is currently being architected.
+Code Ark (代码方舟) is an out-of-the-box local Docker development environment toolbox. The repository currently provides **18 independently usable Docker Compose configurations, one host-tool guide**, and the [`workspace/`](./workspace/README.md) Next.js + Fumadocs knowledge base. A redesigned **Go single-binary CLI + embedded Web console** is currently being architected.
 
 [中文](./README.md) · [Get Code Ark](#get-code-ark) · [Quick start](#quick-start) · [Service catalog](#service-catalog) · [FAQ](./workspace/content/faq.md#english-faq) · [Contribute](#contribute)
 
@@ -75,7 +75,7 @@ A `PONG` response means your host application can connect to `127.0.0.1:6379`. R
 The complete list of services, default ports, and prerequisites lives in [services/README.md](./services/README.md). Choose only what you need from the databases, caches, messaging, workflows, search, storage, and monitoring projects.
 
 ```text
-services/    # 17 Compose projects and one host-tool guide
+services/    # 18 Compose projects and one host-tool guide
 ```
 
 Before updating an existing clone, read the [migration notes](./services/README.md#从旧根目录布局迁移) and preserve your local configuration and data.

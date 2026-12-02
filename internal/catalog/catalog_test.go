@@ -3,8 +3,8 @@ package catalog
 import "testing"
 
 func TestCatalogCountsAndDependencies(t *testing.T) {
-	if got := len(ListServices()); got != 17 {
-		t.Fatalf("expected 17 services, got %d", got)
+	if got := len(ListServices()); got != 18 {
+		t.Fatalf("expected 18 services, got %d", got)
 	}
 	if got := len(ListScenes()); got != 7 {
 		t.Fatalf("expected 7 scenes, got %d", got)
