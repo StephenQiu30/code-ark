@@ -1,6 +1,6 @@
 # Prometheus + Grafana（`monitoring`）
 
-Prometheus 指标采集与 Grafana 可视化监控看板本地组合。
+Prometheus 指标采集与 Grafana 可视化监控看板本地组合。 [服务 README 与配置](https://github.com/StephenQiu30/code-ark/blob/main/services/monitoring-start-local/README.md)
 
 ## 基本信息
 
@@ -16,14 +16,6 @@ Prometheus 指标采集与 Grafana 可视化监控看板本地组合。
 | 探针方式 | HTTP `GET http://127.0.0.1:13000/api/health` |
 
 ## 启动方式
-
-### 一键启动（推荐）
-
-```bash
-./bin/codeark up monitoring
-```
-
-### 原生 Compose 启动
 
 ```bash
 cd services/monitoring-start-local

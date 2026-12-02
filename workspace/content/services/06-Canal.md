@@ -1,6 +1,6 @@
 # Canal Server（`canal`）
 
-阿里巴巴开源的 MySQL binlog 增量订阅与消费组件，基于 `mysql` 服务工作。
+阿里巴巴开源的 MySQL binlog 增量订阅与消费组件，基于 `mysql` 服务工作。 [服务 README 与配置](https://github.com/StephenQiu30/code-ark/blob/main/services/canal-start-local/README.md)
 
 ## 基本信息
 
@@ -17,29 +17,22 @@
 
 ## 启动方式
 
-### 一键启动（推荐）
-
-```bash
-./bin/codeark up canal
-```
-
-工具箱会按依赖先启动 `mysql`，再生成 `.env` 并启动 `canal`。
-
-### 原生 Compose 启动
+先启动配置了 ROW binlog 的 [MySQL](02-MySQL.md)，并准备 Canal 的复制账号。
 
 ```bash
 cd services/canal-start-local
-cp .env.example .env
+test -f .env || cp .env.example .env
+# 按下方配置说明填写 .env
 docker compose up -d
 ```
 
-## 环境变量与默认密钥
+## 环境变量与配置
 
-| 变量名 | `.env.example` 默认值 | 工具箱自动生成规则 | 说明 |
-| --- | --- | --- | --- |
-| `CANAL_MYSQL_ADDRESS` | `mysql:3306` | 保持 `mysql:3306` | MySQL 地址 |
-| `CANAL_MYSQL_USER` | `canal` | 保持 `canal` | MySQL 复制账号 |
-| `CANAL_MYSQL_PASSWORD` | `change_me_16chars` | 随机 24 位 Hex 密码 | 复制账号密码 |
-| `CANAL_FILTER_REGEX` | `.*\\..*` | 保持 `.*\\..*` | 订阅库表正则 |
+| 变量名 | `.env.example` 默认值 | 说明 |
+| --- | --- | --- |
+| `CANAL_MYSQL_ADDRESS` | `mysql:3306` | MySQL 地址 |
+| `CANAL_MYSQL_USER` | `canal` | MySQL 复制账号 |
+| `CANAL_MYSQL_PASSWORD` | `change_me_16chars` | 复制账号密码 |
+| `CANAL_FILTER_REGEX` | `.*\\..*` | 订阅库表正则 |
 
 > 注意：若复用已有 MySQL 实例，请确保 MySQL 中已创建对应的 `CANAL_MYSQL_USER` 并授予 `REPLICATION SLAVE`、`REPLICATION CLIENT`、`SELECT` 权限，且密码与 `.env` 一致。

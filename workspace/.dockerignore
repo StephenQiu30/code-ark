@@ -4,6 +4,4 @@ node_modules
 .local
 .env*
 .git
-playwright-report
-test-results
 *.tsbuildinfo

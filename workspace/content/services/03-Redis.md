@@ -1,6 +1,6 @@
 # Redis（`redis`）
 
-Redis 本地缓存与消息实验服务，无需 `.env` 即可直接启动，默认开启 AOF 持久化。
+Redis 本地缓存与消息实验服务，无需 `.env` 即可直接启动，默认开启 AOF 持久化。 [服务 README 与配置](https://github.com/StephenQiu30/code-ark/blob/main/services/redis-start-local/README.md)
 
 ## 基本信息
 
@@ -15,14 +15,6 @@ Redis 本地缓存与消息实验服务，无需 `.env` 即可直接启动，默
 | 探针方式 | Go 原生 RESP `PING` → `+PONG` |
 
 ## 启动方式
-
-### 一键启动（推荐）
-
-```bash
-./bin/codeark up redis
-```
-
-### 原生 Compose 启动
 
 ```bash
 cd services/redis-start-local

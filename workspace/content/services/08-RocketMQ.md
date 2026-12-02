@@ -1,6 +1,6 @@
 # RocketMQ（`rocketmq`）
 
-Apache RocketMQ NameServer + Broker + RocketMQ Console 本地组合模板。
+Apache RocketMQ NameServer + Broker + RocketMQ Console 本地组合模板。 [服务 README 与配置](https://github.com/StephenQiu30/code-ark/blob/main/services/rocketmq-start-local/README.md)
 
 ## 基本信息
 
@@ -15,14 +15,6 @@ Apache RocketMQ NameServer + Broker + RocketMQ Console 本地组合模板。
 | 探针方式 | HTTP `GET http://127.0.0.1:18180` |
 
 ## 启动方式
-
-### 一键启动（推荐）
-
-```bash
-./bin/codeark up rocketmq
-```
-
-### 原生 Compose 启动
 
 ```bash
 cd services/rocketmq-start-local

@@ -1,6 +1,6 @@
 # Seata（`seata`）
 
-Apache Seata 分布式事务服务端与控制台，使用 MySQL 存储全局事务与分支事务元数据。
+Apache Seata 分布式事务服务端与控制台，使用 MySQL 存储全局事务与分支事务元数据。 [服务 README 与配置](https://github.com/StephenQiu30/code-ark/blob/main/services/seata-start-local/README.md)
 
 ## 基本信息
 
@@ -18,17 +18,12 @@ Apache Seata 分布式事务服务端与控制台，使用 MySQL 存储全局事
 
 ## 启动方式
 
-### 一键启动（推荐）
-
-```bash
-./bin/codeark up seata
-```
-
-### 原生 Compose 启动
+先按服务 README 准备可访问的 MySQL 和 Seata 元数据表。
 
 ```bash
 cd services/seata-start-local
-cp .env.example .env
+test -f .env || cp .env.example .env
+# 按下方配置说明填写 .env
 docker compose up -d
 ```
 

@@ -1,6 +1,6 @@
 # MySQL 8.4（`mysql`）
 
-MySQL 8.4 关系型数据库本地模板，也是 `canal`、`seata`、`xxjob` 等服务的上游依赖底座。
+MySQL 8.4 关系型数据库本地模板，也是 `canal`、`seata`、`xxjob` 等服务的上游依赖底座。 [服务 README 与配置](https://github.com/StephenQiu30/code-ark/blob/main/services/mysql-start-lcoal/README.md)
 
 ## 基本信息
 
@@ -16,29 +16,22 @@ MySQL 8.4 关系型数据库本地模板，也是 `canal`、`seata`、`xxjob` �
 
 ## 启动方式
 
-### 一键启动（推荐）
-
-```bash
-./bin/codeark up mysql
-```
-
-### 原生 Compose 启动
-
 ```bash
 cd services/mysql-start-lcoal
-cp .env.example .env
+test -f .env || cp .env.example .env
+# 按下方配置说明填写 .env
 docker compose up -d
 ```
 
-## 环境变量与默认密钥
+## 环境变量与配置
 
-| 变量名 | `.env.example` 默认值 | 工具箱自动生成规则 | 说明 |
-| --- | --- | --- | --- |
-| `MYSQL_ROOT_PASSWORD` | `change_me_mysql_root_password` | 随机 24 位 Hex 密码 | Root 密码 |
-| `MYSQL_DATABASE` | `test_db` | 保持 `test_db` | 默认业务库 |
-| `MYSQL_USER` | `user` | 保持 `user` | 普通业务用户 |
-| `MYSQL_PASSWORD` | `change_me_mysql_password` | 随机 24 位 Hex 密码 | 普通用户密码 |
-| `TZ` | `Asia/Shanghai` | 保持 `Asia/Shanghai` | 容器时区 |
+| 变量名 | `.env.example` 默认值 | 说明 |
+| --- | --- | --- |
+| `MYSQL_ROOT_PASSWORD` | `change_me_mysql_root_password` | Root 密码 |
+| `MYSQL_DATABASE` | `test_db` | 默认业务库 |
+| `MYSQL_USER` | `user` | 普通业务用户 |
+| `MYSQL_PASSWORD` | `change_me_mysql_password` | 普通用户密码 |
+| `TZ` | `Asia/Shanghai` | 容器时区 |
 
 ## 初始化与持久化
 

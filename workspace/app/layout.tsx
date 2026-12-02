@@ -11,7 +11,7 @@ export const metadata: Metadata = {
         : 'http://127.0.0.1:1230'),
   ),
   title: appName,
-  description: 'Code Ark 的产品需求、技术设计、PRD、执行计划与调研文档',
+  description: 'Code Ark 的 Docker Compose 服务、Agent 接入与个人自建指南',
 };
 
 export default function Layout({ children }: LayoutProps<'/'>) {

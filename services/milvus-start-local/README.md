@@ -27,13 +27,7 @@ Milvus 提供向量存储、索引和相似性检索，适用于本地 RAG 和�
 
 ## 快速启动
 
-在仓库根目录使用工具箱，Web 控制台也可从服务列表启动 Milvus Standalone。
-
-```bash
-./bin/codeark up milvus
-```
-
-也可以使用原生 Compose。
+从仓库根目录进入 Milvus 服务目录，再运行 Compose。
 
 ```bash
 cd services/milvus-start-local

@@ -1,6 +1,6 @@
 # XXL-Job（`xxjob`）
 
-XXL-Job 分布式任务调度中心，基于 MySQL 存储任务元数据与调度日志。
+XXL-Job 分布式任务调度中心，基于 MySQL 存储任务元数据与调度日志。 [服务 README 与配置](https://github.com/StephenQiu30/code-ark/blob/main/services/xxjob-start-local/README.md)
 
 ## 基本信息
 
@@ -18,17 +18,10 @@ XXL-Job 分布式任务调度中心，基于 MySQL 存储任务元数据与调�
 
 ## 启动方式
 
-### 一键启动（推荐）
-
-```bash
-./bin/codeark up xxjob
-```
-
-### 原生 Compose 启动
-
 ```bash
 cd services/xxjob-start-local
-cp .env.example .env
+test -f .env || cp .env.example .env
+# 按下方配置说明填写 .env
 # 确保 MySQL 已启动且已导入 tables_xxl_job.sql
 docker compose up -d
 ```

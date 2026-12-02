@@ -29,7 +29,7 @@ pnpm dev
 
 ## 内容与阅读入口
 
-- [知识库索引](content/index.mdx) 和 [`content/meta.json`](content/meta.json) 维护导航，正文按 `requirement/`、`design/`、`prd/`、`plan/`、`research/`、`releases/`、`templates/` 组织在 `content/` 下。
+- [知识库索引](content/index.mdx) 和 [`content/meta.json`](content/meta.json) 维护导航，正文包括 Compose 服务指南、需求、设计、验收、实施步骤和模板。
 - `/docs` 提供网页阅读，`/api/search` 提供搜索，同一文档 URL 加 `.md` 可读 Markdown。`/llms.txt` 和 `/llms-full.txt` 分别提供索引和全文。
 
 [返回项目首页](../README.md) · [文档中心](content/index.mdx)

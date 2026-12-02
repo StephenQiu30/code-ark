@@ -1,6 +1,6 @@
 # RSSHub（`rsshub`）
 
-RSSHub 信息聚合与 RSS 路由生成服务，采用内置 Chromium 的 bundled 镜像，支持动态渲染路由。
+RSSHub 信息聚合与 RSS 路由生成服务，采用内置 Chromium 的 bundled 镜像，支持动态渲染路由。 [服务 README 与配置](https://github.com/StephenQiu30/code-ark/blob/main/services/rsshub-start-local/README.md)
 
 ## 基本信息
 
@@ -16,17 +16,9 @@ RSSHub 信息聚合与 RSS 路由生成服务，采用内置 Chromium 的 bundle
 
 ## 启动方式
 
-### 一键启动（推荐）
-
-```bash
-./bin/codeark up rsshub
-```
-
-### 原生 Compose 启动
-
 ```bash
 cd services/rsshub-start-local
-cp .env.example .env
+test -f .env || cp .env.example .env
 docker compose up -d
 ```
 

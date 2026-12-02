@@ -1,6 +1,6 @@
 # MinIO（`minio`）
 
-S3 兼容本地对象存储服务，提供 S3 API 与 Web 管理控制台，常用于头像、文档与媒体文件上传联调。
+S3 兼容本地对象存储服务，提供 S3 API 与 Web 管理控制台，常用于头像、文档与媒体文件上传联调。 [服务 README 与配置](https://github.com/StephenQiu30/code-ark/blob/main/services/minio-start-local/README.md)
 
 ## 基本信息
 
@@ -17,26 +17,19 @@ S3 兼容本地对象存储服务，提供 S3 API 与 Web 管理控制台，常�
 
 ## 启动方式
 
-### 一键启动（推荐）
-
-```bash
-./bin/codeark up minio
-```
-
-### 原生 Compose 启动
-
 ```bash
 cd services/minio-start-local
-cp .env.example .env
+test -f .env || cp .env.example .env
+# 按下方配置说明填写 .env
 docker compose up -d
 ```
 
-## 环境变量与默认密钥
+## 环境变量与配置
 
-| 变量名 | `.env.example` 默认值 | 工具箱自动生成规则 | 说明 |
-| --- | --- | --- | --- |
-| `MINIO_ROOT_USER` | `minio` | 保持 `minio` | 管理员账号 |
-| `MINIO_ROOT_PASSWORD` | `your_secure_password_here` | 随机 24 位 Hex 密码 | 管理员密码（需 ≥ 8 位） |
+| 变量名 | `.env.example` 默认值 | 说明 |
+| --- | --- | --- |
+| `MINIO_ROOT_USER` | `minio` | 管理员账号 |
+| `MINIO_ROOT_PASSWORD` | `your_secure_password_here` | 管理员密码（需 ≥ 8 位） |
 
 ## 持久化
 

@@ -1,6 +1,6 @@
 # Milvus Standalone（`milvus`）
 
-Milvus 用于本地向量存储、索引和相似性检索，适合 RAG 和语义搜索联调。模板在同一容器内运行 Milvus 与内置 etcd，使用本地存储保存向量数据和 Woodpecker 写入日志。
+Milvus 用于本地向量存储、索引和相似性检索，适合 RAG 和语义搜索联调。模板在同一容器内运行 Milvus 与内置 etcd，使用本地存储保存向量数据和 Woodpecker 写入日志。 [服务 README 与配置](https://github.com/StephenQiu30/code-ark/blob/main/services/milvus-start-local/README.md)
 
 | 项目 | 说明 |
 | --- | --- |
@@ -14,7 +14,7 @@ Milvus 用于本地向量存储、索引和相似性检索，适合 RAG 和语�
 
 ## 启动与验证
 
-在仓库根目录运行 `./bin/codeark up milvus`，或在 Web 控制台中启动 **Milvus Standalone**。手动使用 Compose 时运行以下命令。
+从仓库根目录进入 Milvus 服务目录，再运行 Compose。
 
 ```bash
 cd services/milvus-start-local

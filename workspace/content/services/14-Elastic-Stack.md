@@ -1,6 +1,6 @@
 # Elastic Stack（`elastic`）
 
-Elasticsearch 9.3.0（含 IK 中文分词）+ Logstash + Kibana 本地全文检索与日志分析栈。
+Elasticsearch 9.3.0（含 IK 中文分词）+ Logstash + Kibana 本地全文检索与日志分析栈。 [服务 README 与配置](https://github.com/StephenQiu30/code-ark/blob/main/services/elastic-start-local/README.md)
 
 ## 基本信息
 
@@ -17,13 +17,8 @@ Elasticsearch 9.3.0（含 IK 中文分词）+ Logstash + Kibana 本地全文检�
 
 ## 启动方式
 
-### 一键启动 / 脚本启动
-
 ```bash
-# CLI 启动
-./bin/codeark up elastic
-
-# 或在服务目录执行预检与构建脚本（推荐首次含 IK 分词构建时使用）
+# 在服务目录执行预检与构建脚本
 cd services/elastic-start-local
 ./start.sh
 ```

@@ -1,24 +1,21 @@
 # Code Ark · 代码方舟
 
-> Code Ark provides 18 independently usable Docker Compose configurations, one host-tool guide, a Go single-binary CLI + embedded Web console (`cmd/`, `internal/`, `web/`), and a Fumadocs knowledge base (`workspace/`).
+> Code Ark provides 18 Docker Compose service templates and one host-tool guide. Use them to provision dependencies for agents, develop applications, or self-host services.
 
-Canonical repository: https://github.com/StephenQiu30/code-ark
+## Discover and run a service
 
-## Start here
+- [Service catalog](https://github.com/StephenQiu30/code-ark/blob/main/services/README.md): Complete list with service paths, default host ports, and prerequisites.
+- [Compose integration guide](https://github.com/StephenQiu30/code-ark/blob/main/workspace/content/services/00-快速上手与一键启动.md): Startup, per-service verification, Docker networking for agents, and data persistence.
+- [中文项目介绍](https://github.com/StephenQiu30/code-ark/blob/main/README.md): 项目定位、原生 Compose 快速开始、Agent 接入及个人自建。
+- [English overview](https://github.com/StephenQiu30/code-ark/blob/main/README.en.md): Compose quick start, agent integration, and self-hosting.
+- [Knowledge base service](https://github.com/StephenQiu30/code-ark/blob/main/workspace/README.md): Optional documentation site with Markdown and full-text routes.
 
-- [中文项目介绍](https://github.com/StephenQiu30/code-ark/blob/main/README.md): 产品定位、一键启动与 Compose 快速开始。
-- [English overview](https://github.com/StephenQiu30/code-ark/blob/main/README.en.md): Product, one-click CLI/Web, and quick start.
-- [Service catalog](https://github.com/StephenQiu30/code-ark/blob/main/services/README.md): The single complete service list, ports, prerequisites, and migration notes.
-- [Knowledge base service](https://github.com/StephenQiu30/code-ark/blob/main/workspace/README.md): Next.js + Fumadocs viewer for `workspace/content/`.
+## Use the service docs
 
-## Requirements and architecture
-
-- [Quickstart & service guides](https://github.com/StephenQiu30/code-ark/blob/main/workspace/content/services/00-快速上手与一键启动.md): One-click CLI/Web usage and per-service configuration & credentials.
-- [Product requirements](https://github.com/StephenQiu30/code-ark/blob/main/workspace/content/requirement/01-工作箱产品总览与核心诉求.md): Confirmed decisions including the Go single-binary CLI + embedded Web console architecture (`C10`–`C12`).
-- [Architecture design](https://github.com/StephenQiu30/code-ark/blob/main/workspace/content/design/04-Go单二进制CLI与内置Web控制台架构设计.md): Go CLI + embedded Web console design and Google Go Style Guide conventions.
+Read the target service's README, Compose file, and any .env.example before starting it. Run Docker Compose from that directory. Verify with the documented client or API. Host processes use published ports. Containers on the same Docker network use the documented service name and container port.
 
 ## Contribution and reuse
 
-- [Contribution guide](https://github.com/StephenQiu30/code-ark/blob/main/CONTRIBUTING.md): Scoped changes and validation requirements.
-- [Sharing rules](https://github.com/StephenQiu30/code-ark/blob/main/SHARING.md): Original content uses MIT; third-party software keeps its own licenses. Do not share credentials or runtime data.
+- [Contribution guide](https://github.com/StephenQiu30/code-ark/blob/main/CONTRIBUTING.md): Scoped changes and verification requirements.
+- [Sharing rules](https://github.com/StephenQiu30/code-ark/blob/main/SHARING.md): License and sharing boundaries.
 - [Security policy](https://github.com/StephenQiu30/code-ark/blob/main/SECURITY.md): Security reporting.

@@ -1,6 +1,6 @@
 # Temporal + UI（`temporal`）
 
-Temporal 持久化工作流引擎与 Web UI，复用 `pgsql` 服务作为持久化存储。
+Temporal 持久化工作流引擎与 Web UI，复用 `pgsql` 服务作为持久化存储。 [服务 README 与配置](https://github.com/StephenQiu30/code-ark/blob/main/services/temporal-start-local/README.md)
 
 ## 基本信息
 
@@ -17,22 +17,12 @@ Temporal 持久化工作流引擎与 Web UI，复用 `pgsql` 服务作为持久�
 
 ## 启动方式
 
-### 一键启动（推荐）
+先按 [PostgreSQL 指南](01-PostgreSQL.md) 配置并启动 PostgreSQL，确认数据库可连接。随后从仓库根目录进入 Temporal 服务目录。
 
 ```bash
-./bin/codeark up temporal
-```
-
-工具箱会先启动 `pgsql`，再启动 `temporal`。
-
-### 原生 Compose 启动
-
-```bash
-# 1. 先启动 PostgreSQL
-cd services/pgsql-start-local && docker compose up -d
-# 2. 启动 Temporal（首次需确保 .env 中 PGSQL_USER/PGSQL_PASSWORD 与 PG 一致）
-cd ../temporal-start-local
-cp .env.example .env
+cd services/temporal-start-local
+test -f .env || cp .env.example .env
+# 将 PGSQL_USER、PGSQL_PASSWORD 填为现有 PostgreSQL 凭据
 docker compose up -d
 ```
 

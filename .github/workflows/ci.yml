@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  compose:
+    name: Compose configuration
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate Compose files
+        run: |
+          export SEARXNG_SECRET="$(openssl rand -hex 16)"
+          for file in services/*/docker-compose.yml workspace/docker-compose.yml; do
+            (
+              cd "$(dirname "$file")"
+              env_file=/dev/null
+              if [ -f .env.example ]; then env_file=.env.example; fi
+              docker compose --env-file "$env_file" config --quiet
+            )
+          done
+
+  workspace:
+    name: Knowledge base
+    runs-on: ubuntu-24.04
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      WORKSPACE_STANDALONE: '1'
+    defaults:
+      run:
+        working-directory: workspace
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Install dependencies
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - name: Build knowledge base
+        run: pnpm build

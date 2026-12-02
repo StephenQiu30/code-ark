@@ -1,6 +1,6 @@
 # Sentinel（`sentinel`）
 
-Alibaba Sentinel 流量控制、熔断降级与系统自适应保护控制台。
+Alibaba Sentinel 流量控制、熔断降级与系统自适应保护控制台。 [服务 README 与配置](https://github.com/StephenQiu30/code-ark/blob/main/services/sentinel-start-local/README.md)
 
 ## 基本信息
 
@@ -17,17 +17,10 @@ Alibaba Sentinel 流量控制、熔断降级与系统自适应保护控制台。
 
 ## 启动方式
 
-### 一键启动（推荐）
-
-```bash
-./bin/codeark up sentinel
-```
-
-### 原生 Compose 启动
-
 ```bash
 cd services/sentinel-start-local
-cp .env.example .env
+test -f .env || cp .env.example .env
+# 按下方配置说明填写 .env
 docker compose up -d
 ```
 

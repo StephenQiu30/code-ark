@@ -1,4 +1,4 @@
-# Code Ark · Local Docker Development Toolbox
+# Code Ark · Docker Compose Service Templates
 
 <p align="center">
   <img src="./assets/readme/hero.png" width="100%" alt="Code Ark: choose local infrastructure and start it with Docker Compose. A conceptual ark carries modular service containers.">
@@ -13,99 +13,48 @@
 
 **Spend your setup time building your application.**
 
-Code Ark (代码方舟) is an out-of-the-box local Docker development environment toolbox. The repository currently provides **18 independently usable Docker Compose configurations, one host-tool guide**, and the [`workspace/`](./workspace/README.md) Next.js + Fumadocs knowledge base. A redesigned **Go single-binary CLI + embedded Web console** is currently being architected.
+Code Ark provides **18 Docker Compose service templates and one host-tool guide** for developers setting up infrastructure for agents and for people self-hosting their own services. Each service directory documents its prerequisites, settings, connection addresses, and verification commands.
 
-[中文](./README.md) · [Get Code Ark](#get-code-ark) · [Quick start](#quick-start) · [Service catalog](#service-catalog) · [FAQ](./workspace/content/faq.md#english-faq) · [Contribute](#contribute)
-
-## Get Code Ark
-
-| Option | Entry point | Current scope |
-| --- | --- | --- |
-| One-click toolbox (Go + Web) | [Quick start](#quick-start) below & [Quickstart Guide](./workspace/content/services/00-快速上手与一键启动.md) | Single-binary CLI + embedded Web console, `.env` generation, and native probes |
-| Docker Compose | [Manual Compose](#manual-compose) below & [service index](./services/README.md) | Follow each service guide directly |
-| Knowledge base | [workspace/README.md](./workspace/README.md) | Serves `workspace/content/` via Next.js + Fumadocs |
-
-## Toolbox capabilities
-
-- **Single-binary CLI + embedded Web console:** launch with one command (`127.0.0.1:1231`) without desktop code-signing/notarization overhead.
-- **Preflight & dependency orchestration:** check Docker, Compose v2, and ports, order dependencies, auto-generate `.env` credentials, and preserve existing `.env` files.
-- **Lightweight native probes & connection snippets:** verify real readiness via Go TCP/HTTP/Redis probes, stream logs, and copy ready-to-use endpoints.
-- **Non-destructive isolation:** keep runtime data in `~/.code-ark/services/` outside the repository and never overwrite existing `.env` files.
-
-See the [Quickstart & Service Guides](./workspace/content/services/00-快速上手与一键启动.md) and the [knowledge base index](./workspace/content/index.mdx) for per-service configuration, credentials, and architecture documents.
+[中文](./README.md) · [Quick start](#quick-start) · [Agents and self-hosting](#agents-and-self-hosting) · [Service catalog](./services/README.md) · [Contribute](#contribute)
 
 ## Quick start
 
-### Option 1: One-click toolbox (recommended)
-
-Requires **Docker Engine / Docker Desktop (Compose v2+)** and **Go 1.24+**:
+With Docker Engine or Docker Desktop and Docker Compose v2 installed, try Redis:
 
 ```bash
 git clone https://github.com/StephenQiu30/code-ark.git
-cd code-ark
-go build -o bin/codeark ./cmd/codeark
-
-# 1) Start the embedded Web console (http://127.0.0.1:1231)
-./bin/codeark serve
-
-# 2) Or use the CLI directly for presets or individual services
-./bin/codeark preflight
-./bin/codeark up backend-mysql
-./bin/codeark up redis
-./bin/codeark status
-./bin/codeark stop backend-mysql
-```
-
-### Manual Compose
-
-Start with Redis directly using `docker compose`:
-
-```bash
-cd services/redis-start-local
+cd code-ark/services/redis-start-local
+docker compose config --quiet
 docker compose up -d
 docker compose exec redis redis-cli ping
 ```
 
-A `PONG` response means your host application can connect to `127.0.0.1:6379`. Run `docker compose stop` when finished; AOF data is kept in the service's `data/` directory.
+A `PONG` response means your host application can connect to `127.0.0.1:6379`. Run `docker compose stop` when finished. Redis data is stored in the service directory's `data/` folder.
 
-> Some services need `.env`, initialization SQL, or an existing database. Check each service's README or its dedicated page under [Quickstart & Service Guides](./workspace/content/services/00-快速上手与一键启动.md) first.
+## Agents and self-hosting
+
+- **Agent integration**. Choose a dependency from the catalog and follow its README to start and verify it. A host process uses the published port. An agent container on the same Docker network uses the service name and container port, such as `redis:6379`.
+- **Self-hosting**. Follow each service guide for credentials and persistent storage. Default loopback bindings provide host-local access. For access from other hosts, configure access controls, authentication, and backups for your deployment.
+
+[Compose integration guide](./workspace/content/services/00-快速上手与一键启动.md) · [Agent-readable index](./llms.txt) · [Knowledge base service](./workspace/README.md)
 
 ## Service catalog
 
-The complete list of services, default ports, and prerequisites lives in [services/README.md](./services/README.md). Choose only what you need from the databases, caches, messaging, workflows, search, storage, and monitoring projects.
-
-```text
-services/    # 18 Compose projects and one host-tool guide
-```
-
-Before updating an existing clone, read the [migration notes](./services/README.md#从旧根目录布局迁移) and preserve your local configuration and data.
+Choose the databases, caches, messaging, workflows, vector search, storage, or monitoring services that your application needs. The complete list, default ports, and prerequisites are in the [service catalog](./services/README.md). Before upgrading a clone that uses the old directory layout, read the [migration notes](./services/README.md#从旧根目录布局迁移).
 
 ## Daily use
 
 Run these commands inside the selected service directory:
 
 ```bash
-docker compose ps -a           # Include one-shot initialization tasks
-docker compose logs -f        # Follow logs
-docker compose stop           # Stop containers
-docker compose up -d          # Start again
-docker compose down           # Remove this project's containers and networks
+docker compose ps -a
+docker compose logs -f
+docker compose stop
+docker compose up -d
+docker compose down
 ```
 
-For services that need `.env`, copy `.env.example` **on the first run** and set your own values. Keep an existing `.env`; PowerShell users can use `Copy-Item .env.example .env`. Never commit passwords, tokens, or API keys.
-
-<details>
-<summary><strong>Will my data persist? How do application containers connect?</strong></summary>
-
-- `stop` and ordinary `down` preserve persistent directories and named volumes. `down -v` deletes this project's named volumes, not host bind mounts or external databases.
-- Host applications use published ports. Inside a container, `localhost` means that container; follow its service guide for service names, container ports, or host access.
-- Start `pgsql-start-local` before Temporal. Canal reuses MySQL and requires ROW binlogging plus a replication account. Seata and XXL-Job need accessible MySQL databases and their metadata tables.
-- Nacos uses the explicitly named volume `nacos-start-local-data`, created by Compose without `external: true`. `down -v` requests its removal; verify ownership and data before cleanup. See its guide.
-- Start Elastic Stack with `./start.sh`. Its precheck requires at least 6 GB of Docker VM memory; use WSL or a compatible shell on Windows.
-
-</details>
-
-These configurations target local development and learning. Production deployment needs environment-specific authentication, TLS, backups, availability, and capacity planning. Consult each service’s Compose file and guide for image versions, ports, and dependencies.
+Some services require an existing database or initialization scripts. Follow the service README for startup order. When a service needs a `.env` file, copy `.env.example` on the first run and fill in your own credentials. Ordinary `stop` and `down` preserve volumes and bind mounts. Before using `down -v`, check which named volumes the project owns and back up their data.
 
 ## Contribute
 
@@ -113,7 +62,7 @@ Missing a service you use? [Request it](https://github.com/StephenQiu30/code-ark
 
 New commits and PR titles use `type(scope): description`, with a required scope, for example `docs(project): define repository structure`. See [PROJECT.md](./PROJECT.md) for directory responsibilities, [SHARING.md](./SHARING.md) for reuse and third-party licensing, [SECURITY.md](./SECURITY.md) for security reporting, and the [code of conduct](./CODE_OF_CONDUCT.md).
 
-**If Code Ark saves you setup time, [give it a Star](https://github.com/StephenQiu30/code-ark).** Keep this toolbox handy for your next project.
+**If Code Ark saves you setup time, [give it a Star](https://github.com/StephenQiu30/code-ark).**
 
 ## License
 
