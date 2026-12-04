@@ -38,7 +38,7 @@ English Summary: Browse 18 Docker Compose service templates and one host-tool gu
 | [Sentinel](./sentinel-start-local/README.md) | `8858` / `8719` | 流控、熔断与规则实验 |
 | [Seata](./seata-start-local/README.md) | `7091` / `8091` | 分布式事务；需 MySQL 元数据表 |
 | [Elastic Stack](./elastic-start-local/README.md) | `9200` / `5601` / `5044` | 搜索、IK 分词、日志与 Kibana |
-| [Milvus Standalone](./milvus-start-local/README.md) | `19530` / `9091` | 向量检索；内置 etcd、本地存储与 WebUI |
+| [Milvus Standalone](./milvus-start-local/README.md) | `19530` / `9091` | 向量检索；独立 etcd、本地存储与 WebUI |
 | [Prometheus + Grafana](./monitoring-start-local/README.md) | `19090` / `13000` | 指标采集、告警与仪表盘 |
 
 Logstash 还发布 `5000`（TCP / UDP）和 `9600`，详见服务文档。

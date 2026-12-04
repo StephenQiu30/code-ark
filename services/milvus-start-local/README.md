@@ -4,11 +4,11 @@
 
 ## English Summary
 
-This template runs Milvus Standalone 2.6.27 with embedded etcd, local storage, and Woodpecker. It requires Docker Compose v2 and no `.env` file. The API and built-in WebUI are published on loopback. Stop or remove the container with ordinary Compose commands to keep the named data volume.
+This template runs Milvus Standalone 2.6.27 with a separate etcd 3.5.23 container, local storage, and Woodpecker. Compose waits for etcd to become healthy before starting Milvus. It requires Docker Compose v2 and no `.env` file. The API and built-in WebUI are published on loopback. Ordinary Compose stop and down commands retain the named data volume.
 
 ## 服务简介
 
-Milvus 提供向量存储、索引和相似性检索，适用于本地 RAG 和语义搜索联调。单容器内运行内置 etcd，向量数据和 Woodpecker 写入日志使用本地存储。
+Milvus 提供向量存储、索引和相似性检索，适用于本地 RAG 和语义搜索联调。etcd 保存集合元数据，向量数据和 Woodpecker 写入日志使用本地存储。Compose 等待 etcd 就绪后再启动 Milvus。
 
 ## 组件与端口
 
@@ -18,7 +18,7 @@ Milvus 提供向量存储、索引和相似性检索，适用于本地 RAG 和�
 | 内置 WebUI | [http://127.0.0.1:9091/webui/](http://127.0.0.1:9091/webui/) | `http://milvus:9091/webui/` |
 | 健康探针 | `http://127.0.0.1:9091/healthz` | `http://milvus:9091/healthz` |
 
-内置 etcd 仅监听 Milvus 容器内的回环地址。其他 Compose 项目的应用容器需加入 `milvus-start-local_default` 网络后才能使用表内的容器地址。
+etcd 3.5.23 通过内部 `metadata` 网络向 Milvus 提供 `etcd:2379`，无宿主机映射。其他 Compose 项目的应用容器需加入 `milvus-start-local_default` 网络后才能使用表内的 Milvus 地址。
 
 ## 前置条件
 
@@ -31,7 +31,7 @@ Milvus 提供向量存储、索引和相似性检索，适用于本地 RAG 和�
 
 ```bash
 cd services/milvus-start-local
-docker compose up -d
+docker compose up -d --wait
 docker compose ps -a
 ```
 
@@ -45,7 +45,11 @@ curl --fail --silent --show-error http://127.0.0.1:19530/v2/vectordb/collections
 
 ## 配置说明
 
-直接使用模板即可启动。容器以 Standalone 模式运行，`milvus.yml` 和 `etcd.yml` 分别配置 Milvus 本地存储与内置 etcd，两者均只读挂载。默认关闭认证，宿主机端口仅绑定 `127.0.0.1`。
+`milvus.yml` 配置 Milvus 的本地存储和 etcd 地址。`etcd.yml` 配置 etcd 的数据目录和监听地址。两个文件均以只读方式挂载。默认关闭认证，宿主机端口仅绑定 `127.0.0.1`。
+
+### 从内置 etcd 更新
+
+先在原项目目录执行 `docker compose stop milvus`，更新模板后保持原 Compose 项目名，再执行 `docker compose up -d --wait`。独立 etcd 直接使用原 `milvus-data` 卷中的 `/var/lib/milvus/etcd`。原卷还包含向量数据和写入日志。更新前可在停止服务后备份整个卷。
 
 ## 持久化与清理
 
@@ -55,7 +59,7 @@ curl --fail --silent --show-error http://127.0.0.1:19530/v2/vectordb/collections
 
 ```bash
 docker compose ps -a
-docker compose logs -f milvus
+docker compose logs -f etcd milvus
 docker compose stop
 docker compose down
 ```

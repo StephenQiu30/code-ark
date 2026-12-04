@@ -7,13 +7,19 @@ services:
     stop_grace_period: 1m
     environment:
       DEPLOY_MODE: STANDALONE
+    depends_on:
+      etcd:
+        condition: service_healthy
+        restart: true
+    networks:
+      - default
+      - metadata
     ports:
       - "127.0.0.1:19530:19530"
       - "127.0.0.1:9091:9091"
     volumes:
       - milvus-data:/var/lib/milvus
       - ./milvus.yml:/milvus/configs/user.yaml:ro
-      - ./etcd.yml:/milvus/configs/embedEtcd.yaml:ro
     healthcheck:
       test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:9091/healthz"]
       interval: 10s
@@ -29,6 +35,36 @@ services:
       resources:
         limits:
           memory: 8G
+
+  etcd:
+    container_name: "${COMPOSE_PROJECT_NAME}-etcd"
+    image: quay.io/coreos/etcd:v3.5.23
+    command: ["/usr/local/bin/etcd", "--config-file=/etc/etcd/etcd.yml"]
+    restart: unless-stopped
+    networks:
+      - metadata
+    volumes:
+      - milvus-data:/var/lib/milvus
+      - ./etcd.yml:/etc/etcd/etcd.yml:ro
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/etcdctl", "--endpoints=http://127.0.0.1:2379", "endpoint", "health"]
+      interval: 5s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+
+networks:
+  metadata:
+    internal: true
 
 volumes:
   milvus-data:
